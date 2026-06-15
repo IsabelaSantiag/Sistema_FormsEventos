@@ -141,27 +141,44 @@
     }
     .sub-block > label,.sub-label { display:block; font-size:13px; font-weight:500; color:var(--blue-800); margin-bottom:10px; }
 
-    /* ── CONFLICT ALERT ── */
-    .conflict-alert {
+    /* ── AVAILABILITY STATUS ── */
+    .availability-status {
       display:none; margin-top:12px; padding:14px 16px;
-      background:var(--warning-bg); border:1.5px solid var(--warning-border);
       border-radius:var(--radius-md); animation:fadeIn .25s ease;
+      align-items:center; gap:10px;
     }
-    .conflict-alert.show { display:block; }
-    .conflict-alert-title {
-      display:flex; align-items:center; gap:8px;
-      font-size:13px; font-weight:600; color:var(--warning); margin-bottom:8px;
+    .availability-status.show { display:flex; }
+    .availability-status.available {
+      background:#f0fdf4; border:1.5px solid #86efac;
     }
-    .conflict-alert-title svg { width:16px; height:16px; stroke:var(--warning); fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
-    .conflict-list { list-style:none; padding:0; margin:0; }
-    .conflict-list li {
-      font-size:12px; color:#92400e; padding:5px 8px; border-radius:6px;
-      background:rgba(217,119,6,.08); margin-bottom:4px; display:flex; align-items:center; gap:6px;
+    .availability-status.unavailable {
+      background:#fef2f2; border:1.5px solid #fca5a5;
     }
-    .conflict-list li:last-child { margin-bottom:0; }
-    .conflict-list li::before { content:'⚠'; font-size:11px; }
+    .availability-status .status-icon {
+      width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+      justify-content:center; flex-shrink:0; font-size:14px;
+    }
+    .availability-status.available .status-icon { background:#dcfce7; }
+    .availability-status.unavailable .status-icon { background:#fee2e2; }
+    .availability-status .status-text { flex:1; }
+    .availability-status .status-title {
+      font-size:13px; font-weight:700; margin-bottom:2px;
+    }
+    .availability-status.available .status-title { color:#15803d; }
+    .availability-status.unavailable .status-title { color:#dc2626; }
+    .availability-status .status-sub { font-size:12px; }
+    .availability-status.available .status-sub { color:#166534; }
+    .availability-status.unavailable .status-sub { color:#b91c1c; }
 
-    /* checking spinner for conflict */
+    /* Conflict list inside unavailable status */
+    .conflict-list { list-style:none; padding:0; margin:6px 0 0; }
+    .conflict-list li {
+      font-size:12px; color:#b91c1c; padding:4px 0;
+      display:flex; align-items:center; gap:6px;
+    }
+    .conflict-list li::before { content:'•'; font-size:10px; }
+
+    /* checking spinner */
     .conflict-checking {
       display:none; margin-top:10px; align-items:center; gap:8px;
       font-size:12px; color:var(--gray-400);
@@ -293,7 +310,7 @@
     <div class="modal-icon">
       <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
     </div>
-    <h3>Request sent!</h3>
+    <h3>Request sent! / Pedido enviado!</h3>
     <p>Your event request has been successfully registered.</p>
     <p>Sua solicitação foi registrada com sucesso.</p>
     <div class="modal-pending-note">
@@ -486,19 +503,20 @@
         </div>
       </div>
 
-      <!-- Conflict checking indicator -->
+      <!-- Checking indicator -->
       <div class="conflict-checking" id="conflictChecking">
         <div class="mini-spinner"></div>
         Checking availability... / Verificando disponibilidade...
       </div>
 
-      <!-- Conflict alert box -->
-      <div class="conflict-alert" id="conflictAlert">
-        <div class="conflict-alert-title">
-          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          Schedule conflict detected / Conflito de horário detectado
+      <!-- ── AVAILABILITY STATUS BOX ── -->
+      <div class="availability-status" id="availabilityStatus">
+        <div class="status-icon" id="statusIcon"></div>
+        <div class="status-text">
+          <div class="status-title" id="statusTitle"></div>
+          <div class="status-sub" id="statusSub"></div>
+          <ul class="conflict-list" id="conflictList"></ul>
         </div>
-        <ul class="conflict-list" id="conflictList"></ul>
       </div>
     </div>
 
@@ -548,7 +566,7 @@
       </div>
 
       <div class="layout-guide">
-        <img src="layouts.png" alt="Examples of room layouts">
+        <img src="layouts.png " alt="Examples of room layouts"> 
       </div>
 
       <div class="field">
@@ -682,8 +700,8 @@
 
 <script>
   // ── CONFIG ──────────────────────────────────────────────────────
-  // ⚠ Replace this URL with your new Apps Script deployment URL after updating the script
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMac_o-l_MQiWR-B365kapMgi_sn7-F3tj_yGs-Tt5EfxaUh5Er1utuqHyhN2KyEk4Zg/exec';
+  // ⚠ Substitua pela URL do seu Apps Script após publicar
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw31Jyn0GBokWBoOwhnC11QG8ZYLK-VMgMcpAIoYNJNu78as6qUlKkZom6Jx5zqOREZ/exec';
 
   const MATERIAIS = [
     "Blue tables / Mesas azul","Exam tables / Mesas para exame","Coffee tables / Mesas de café",
@@ -704,7 +722,6 @@
   // ── CONFLICT CHECK STATE ────────────────────────────────────────
   let conflictDebounceTimer = null;
   let hasConflict = false;
-  let isCheckingConflict = false;
   let jsonpCallbackCounter = 0;
 
   // ── BUILD GRIDS ─────────────────────────────────────────────────
@@ -800,11 +817,10 @@
   }
 
   // ── GET CURRENT UNIT + SPACE ─────────────────────────────────────
-  // Returns { unit, space } or null if incomplete
   function getCurrentUnitSpace() {
     const localPill = document.querySelector('#localGroup .pill.active input');
     if (!localPill) return null;
-    const unit = localPill.value; // "CF", "CJ", or "External / Externo"
+    const unit = localPill.value;
 
     if (unit === 'CF') {
       const v = document.getElementById('espacoCF').value;
@@ -840,7 +856,9 @@
   // ── CONFLICT CHECK ───────────────────────────────────────────────
   function scheduleConflictCheck() {
     clearTimeout(conflictDebounceTimer);
-    document.getElementById('conflictAlert').classList.remove('show');
+    // Reset status
+    const statusBox = document.getElementById('availabilityStatus');
+    statusBox.classList.remove('show','available','unavailable');
 
     const loc   = getCurrentUnitSpace();
     const date  = document.getElementById('dataEvento').value;
@@ -853,16 +871,14 @@
     conflictDebounceTimer = setTimeout(() => checkConflictsJSONP(loc, date, start, end), 700);
   }
 
-  // JSONP — the only reliable way to read responses from Apps Script GET
-  // (fetch gets blocked by the redirect that Apps Script does)
+  // JSONP — única forma confiável de ler respostas do Apps Script GET
   function checkConflictsJSONP(loc, date, start, end) {
-    isCheckingConflict = true;
     hasConflict = false;
-    document.getElementById('conflictAlert').classList.remove('show');
+    const statusBox = document.getElementById('availabilityStatus');
+    statusBox.classList.remove('show','available','unavailable');
 
     const cbName = '__conflictCb' + (++jsonpCallbackCounter);
 
-    // Timeout safety: if the script doesn't respond in 8s, give up silently
     const timeout = setTimeout(() => {
       cleanup();
       document.getElementById('conflictChecking').classList.remove('show');
@@ -877,19 +893,34 @@
 
     window[cbName] = function(data) {
       cleanup();
-      isCheckingConflict = false;
       document.getElementById('conflictChecking').classList.remove('show');
 
+      const statusBox  = document.getElementById('availabilityStatus');
+      const statusIcon = document.getElementById('statusIcon');
+      const statusTitle = document.getElementById('statusTitle');
+      const statusSub  = document.getElementById('statusSub');
+      const conflictList = document.getElementById('conflictList');
+      conflictList.innerHTML = '';
+
       if (data.conflicts && data.conflicts.length > 0) {
+        // ❌ CONFLITO — exibe em vermelho
         hasConflict = true;
-        const list = document.getElementById('conflictList');
-        list.innerHTML = '';
+        statusBox.classList.add('show','unavailable');
+        statusIcon.textContent = '✕';
+        statusTitle.textContent = 'Já existe um evento nesse horário, dia e local';
+        statusSub.textContent   = 'There is already an event at this time, date and location';
         data.conflicts.forEach(c => {
           const li = document.createElement('li');
           li.textContent = c;
-          list.appendChild(li);
+          conflictList.appendChild(li);
         });
-        document.getElementById('conflictAlert').classList.add('show');
+      } else {
+        // ✅ DISPONÍVEL — exibe em verde
+        hasConflict = false;
+        statusBox.classList.add('show','available');
+        statusIcon.textContent = '✓';
+        statusTitle.textContent = 'Horário disponível!';
+        statusSub.textContent   = 'This slot is available / Este horário está disponível';
       }
     };
 
@@ -954,11 +985,12 @@
     else if (local === 'cj') document.getElementById('cjBlock').classList.remove('hidden');
     else document.getElementById('externoBlock').classList.remove('hidden');
     document.getElementById('local-error').style.display = 'none';
-    // Reset space selects when switching unit
     document.getElementById('espacoCF').value = '';
     document.getElementById('espacoCJ').value = '';
     ['cfClassroomBlock','cfOtherBlock','cjClassroomBlock','cjOtherBlock'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    document.getElementById('conflictAlert').classList.remove('show');
+    // Reset availability status
+    const statusBox = document.getElementById('availabilityStatus');
+    statusBox.classList.remove('show','available','unavailable');
     scheduleConflictCheck();
   }
 
@@ -1019,9 +1051,9 @@
     if (step === 2) {
       hideBanner('errorBanner2');
 
-      // Block if conflict exists
+      // Bloqueia se houver conflito de horário
       if (hasConflict) {
-        showBanner('errorBanner2', '⚠ There is a scheduling conflict for this location and time. Please choose a different date, time, or space.');
+        showBanner('errorBanner2', '⚠ Já existe um evento nesse horário, dia e local. Por favor, escolha outro horário ou espaço. / There is a scheduling conflict. Please choose a different date, time, or space.');
         return false;
       }
 
@@ -1254,7 +1286,8 @@
       .forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     document.querySelectorAll('.field.is-valid').forEach(f => f.classList.remove('is-valid'));
     document.querySelectorAll('.error-field').forEach(el => el.classList.remove('error-field'));
-    document.getElementById('conflictAlert').classList.remove('show');
+    const statusBox = document.getElementById('availabilityStatus');
+    statusBox.classList.remove('show','available','unavailable');
     hasConflict = false;
     setStep(1);
   }
