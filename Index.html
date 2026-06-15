@@ -7,104 +7,49 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <style>
     :root {
-      --blue-950: #03142e;
-      --blue-900: #062654;
-      --blue-800: #0a3d7a;
-      --blue-700: #1155a0;
-      --blue-600: #1a6fc2;
-      --blue-500: #2d8de0;
-      --blue-400: #5aaae8;
-      --blue-300: #8ec5f0;
-      --blue-200: #c0dff8;
-      --blue-100: #deeefb;
-      --blue-50:  #f0f7fd;
-      --white:    #ffffff;
-      --gray-400: #9ca3af;
-      --gray-200: #e5e7eb;
-      --danger:   #dc2626;
-      --success:  #16a34a;
-      --warning:  #d97706;
-      --warning-bg: #fffbeb;
-      --warning-border: #fcd34d;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 16px;
-      --radius-xl: 24px;
-      --shadow-lg: 0 8px 32px rgba(10,61,122,.12), 0 4px 12px rgba(10,61,122,.08);
+      --blue-950: #03142e; --blue-900: #062654; --blue-800: #0a3d7a;
+      --blue-700: #1155a0; --blue-600: #1a6fc2; --blue-500: #2d8de0;
+      --blue-400: #5aaae8; --blue-300: #8ec5f0; --blue-200: #c0dff8;
+      --blue-100: #deeefb; --blue-50: #f0f7fd; --white: #ffffff;
+      --gray-400: #9ca3af; --gray-200: #e5e7eb; --danger: #dc2626;
+      --success: #16a34a; --warning: #d97706; --warning-bg: #fffbeb;
+      --warning-border: #fcd34d; --radius-md: 10px; --radius-lg: 16px;
+      --radius-xl: 24px; --shadow-lg: 0 8px 32px rgba(10,61,122,.12), 0 4px 12px rgba(10,61,122,.08);
     }
-
     *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
-
     body {
       font-family:'DM Sans',sans-serif;
       background:linear-gradient(160deg,var(--blue-950) 0%,var(--blue-900) 40%,var(--blue-800) 100%);
-      min-height:100vh; padding:40px 20px 80px;
-      color:var(--blue-950); position:relative; overflow-x:hidden;
+      min-height:100vh; padding:40px 20px 80px; color:var(--blue-950); position:relative; overflow-x:hidden;
     }
-    body::before {
-      content:''; position:fixed; top:-200px; right:-200px;
-      width:600px; height:600px; border-radius:50%;
-      background:radial-gradient(circle,rgba(45,141,224,.18) 0%,transparent 70%);
-      pointer-events:none;
-    }
-    body::after {
-      content:''; position:fixed; bottom:-150px; left:-150px;
-      width:500px; height:500px; border-radius:50%;
-      background:radial-gradient(circle,rgba(26,111,194,.15) 0%,transparent 70%);
-      pointer-events:none;
-    }
+    body::before { content:''; position:fixed; top:-200px; right:-200px; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle,rgba(45,141,224,.18) 0%,transparent 70%); pointer-events:none; }
+    body::after  { content:''; position:fixed; bottom:-150px; left:-150px; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(26,111,194,.15) 0%,transparent 70%); pointer-events:none; }
 
     .page-header { text-align:center; margin-bottom:32px; animation:fadeDown .6s ease both; }
-    .page-header .eyebrow {
-      display:inline-block; font-size:11px; font-weight:600;
-      letter-spacing:.12em; text-transform:uppercase; color:var(--blue-300);
-      background:rgba(45,141,224,.15); border:1px solid rgba(90,170,232,.25);
-      padding:5px 14px; border-radius:20px; margin-bottom:14px;
-    }
-    .page-header h1 {
-      font-family:'DM Serif Display',serif; font-size:clamp(28px,5vw,42px);
-      font-weight:400; color:var(--white); line-height:1.2; margin-bottom:10px;
-    }
+    .page-header .eyebrow { display:inline-block; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--blue-300); background:rgba(45,141,224,.15); border:1px solid rgba(90,170,232,.25); padding:5px 14px; border-radius:20px; margin-bottom:14px; }
+    .page-header h1 { font-family:'DM Serif Display',serif; font-size:clamp(28px,5vw,42px); font-weight:400; color:var(--white); line-height:1.2; margin-bottom:10px; }
     .page-header h1 em { font-style:italic; color:var(--blue-300); }
     .page-header p { font-size:15px; color:var(--blue-200); font-weight:300; max-width:440px; margin:0 auto; line-height:1.6; }
 
-    .stepper-wrap { max-width:700px; margin:0 auto 24px; animation:fadeDown .6s ease both .05s; }
-    .stepper { display:flex; align-items:center; justify-content:center; gap:0; }
-    .step-item { display:flex; flex-direction:column; align-items:center; flex:1; position:relative; cursor:default; }
-    .step-item:not(:last-child)::after {
-      content:''; position:absolute; top:18px; left:50%; width:100%; height:2px;
-      background:rgba(255,255,255,.15); z-index:0; transition:background .4s;
-    }
+    .stepper-wrap { max-width:700px; margin:0 auto 24px; }
+    .stepper { display:flex; align-items:center; justify-content:center; }
+    .step-item { display:flex; flex-direction:column; align-items:center; flex:1; position:relative; }
+    .step-item:not(:last-child)::after { content:''; position:absolute; top:18px; left:50%; width:100%; height:2px; background:rgba(255,255,255,.15); z-index:0; transition:background .4s; }
     .step-item.done:not(:last-child)::after { background:var(--blue-400); }
-    .step-circle {
-      width:36px; height:36px; border-radius:50%; border:2px solid rgba(255,255,255,.25);
-      background:rgba(255,255,255,.06); color:rgba(255,255,255,.4);
-      display:flex; align-items:center; justify-content:center;
-      font-size:13px; font-weight:600; z-index:1; position:relative; transition:all .3s ease;
-    }
+    .step-circle { width:36px; height:36px; border-radius:50%; border:2px solid rgba(255,255,255,.25); background:rgba(255,255,255,.06); color:rgba(255,255,255,.4); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; z-index:1; position:relative; transition:all .3s ease; }
     .step-item.active .step-circle { border-color:var(--blue-400); background:var(--blue-600); color:white; box-shadow:0 0 0 4px rgba(45,141,224,.25); }
     .step-item.done .step-circle { border-color:var(--blue-400); background:var(--blue-500); color:white; }
-    .step-label { font-size:11px; font-weight:500; color:rgba(255,255,255,.35); margin-top:6px; text-align:center; transition:color .3s; letter-spacing:.03em; white-space:nowrap; }
+    .step-label { font-size:11px; font-weight:500; color:rgba(255,255,255,.35); margin-top:6px; text-align:center; transition:color .3s; white-space:nowrap; }
     .step-item.active .step-label { color:var(--blue-200); }
     .step-item.done .step-label { color:var(--blue-300); }
 
-    .form-card {
-      max-width:700px; margin:0 auto; background:var(--white);
-      border-radius:var(--radius-xl); box-shadow:var(--shadow-lg);
-      overflow:hidden; animation:fadeUp .7s ease both .1s;
-    }
-
+    .form-card { max-width:700px; margin:0 auto; background:var(--white); border-radius:var(--radius-xl); box-shadow:var(--shadow-lg); overflow:hidden; animation:fadeUp .7s ease both .1s; }
     .step-panel { display:none; }
     .step-panel.active { display:block; animation:fadeIn .3s ease; }
-
     .section { padding:32px 40px; border-bottom:1px solid var(--gray-200); }
     .section:last-of-type { border-bottom:none; }
     .section-header { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
-    .section-icon {
-      width:36px; height:36px; border-radius:var(--radius-md);
-      background:var(--blue-50); border:1px solid var(--blue-200);
-      display:flex; align-items:center; justify-content:center; flex-shrink:0;
-    }
+    .section-icon { width:36px; height:36px; border-radius:var(--radius-md); background:var(--blue-50); border:1px solid var(--blue-200); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
     .section-icon svg { width:18px; height:18px; stroke:var(--blue-600); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
     .section-title-wrap h2 { font-size:16px; font-weight:600; color:var(--blue-900); }
     .section-title-wrap p  { font-size:13px; color:var(--gray-400); margin-top:2px; }
@@ -119,84 +64,50 @@
     input[type=text],input[type=email],input[type=date],input[type=time],input[type=number],select,textarea {
       width:100%; padding:10px 14px; font-family:'DM Sans',sans-serif; font-size:14px;
       color:var(--blue-950); background:var(--white); border:1.5px solid var(--gray-200);
-      border-radius:var(--radius-md); outline:none;
-      transition:border-color .2s,box-shadow .2s; appearance:none; -webkit-appearance:none;
+      border-radius:var(--radius-md); outline:none; transition:border-color .2s,box-shadow .2s;
+      appearance:none; -webkit-appearance:none;
     }
     input:focus,select:focus,textarea:focus { border-color:var(--blue-500); box-shadow:0 0 0 3px rgba(45,141,224,.12); }
     input.error-field,select.error-field,textarea.error-field { border-color:var(--danger); box-shadow:0 0 0 3px rgba(220,38,38,.1); }
     input::placeholder,textarea::placeholder { color:var(--gray-400); }
-
-    select {
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231a6fc2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat:no-repeat; background-position:right 12px center; padding-right:36px; cursor:pointer;
-    }
+    select { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231a6fc2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; padding-right:36px; cursor:pointer; }
     textarea { resize:vertical; min-height:90px; line-height:1.6; }
-
-    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
-
-    .sub-block {
-      margin-top:12px; background:var(--blue-50); border:1.5px solid var(--blue-200);
-      border-radius:var(--radius-md); padding:16px 18px; animation:fadeIn .22s ease;
-    }
+    .sub-block { margin-top:12px; background:var(--blue-50); border:1.5px solid var(--blue-200); border-radius:var(--radius-md); padding:16px 18px; animation:fadeIn .22s ease; }
     .sub-block > label,.sub-label { display:block; font-size:13px; font-weight:500; color:var(--blue-800); margin-bottom:10px; }
 
     /* ── AVAILABILITY STATUS ── */
-    .availability-status {
-      display:none; margin-top:12px; padding:14px 16px;
-      border-radius:var(--radius-md); animation:fadeIn .25s ease;
-      align-items:center; gap:10px;
-    }
-    .availability-status.show { display:flex; }
-    .availability-status.available {
-      background:#f0fdf4; border:1.5px solid #86efac;
-    }
-    .availability-status.unavailable {
-      background:#fef2f2; border:1.5px solid #fca5a5;
-    }
-    .availability-status .status-icon {
-      width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
-      justify-content:center; flex-shrink:0; font-size:14px;
-    }
-    .availability-status.available .status-icon { background:#dcfce7; }
-    .availability-status.unavailable .status-icon { background:#fee2e2; }
-    .availability-status .status-text { flex:1; }
-    .availability-status .status-title {
-      font-size:13px; font-weight:700; margin-bottom:2px;
-    }
+    .availability-status { display:none; margin-top:14px; padding:16px 18px; border-radius:var(--radius-md); animation:fadeIn .25s ease; }
+    .availability-status.show { display:flex; align-items:flex-start; gap:12px; }
+    .availability-status.available { background:#f0fdf4; border:2px solid #86efac; }
+    .availability-status.unavailable { background:#fef2f2; border:2px solid #fca5a5; }
+    .status-icon { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:16px; font-weight:700; }
+    .availability-status.available .status-icon { background:#dcfce7; color:#15803d; }
+    .availability-status.unavailable .status-icon { background:#fee2e2; color:#dc2626; }
+    .status-text { flex:1; }
+    .status-title { font-size:14px; font-weight:700; margin-bottom:3px; }
     .availability-status.available .status-title { color:#15803d; }
     .availability-status.unavailable .status-title { color:#dc2626; }
-    .availability-status .status-sub { font-size:12px; }
+    .status-sub { font-size:12px; }
     .availability-status.available .status-sub { color:#166534; }
     .availability-status.unavailable .status-sub { color:#b91c1c; }
-
-    /* Conflict list inside unavailable status */
-    .conflict-list { list-style:none; padding:0; margin:6px 0 0; }
-    .conflict-list li {
-      font-size:12px; color:#b91c1c; padding:4px 0;
-      display:flex; align-items:center; gap:6px;
-    }
-    .conflict-list li::before { content:'•'; font-size:10px; }
+    .conflict-list { list-style:none; padding:0; margin:8px 0 0; }
+    .conflict-list li { font-size:12px; color:#b91c1c; padding:5px 8px; border-radius:6px; background:rgba(220,38,38,.07); margin-bottom:4px; display:flex; align-items:center; gap:6px; }
+    .conflict-list li::before { content:'⚠'; font-size:11px; flex-shrink:0; }
 
     /* checking spinner */
-    .conflict-checking {
-      display:none; margin-top:10px; align-items:center; gap:8px;
-      font-size:12px; color:var(--gray-400);
-    }
+    .conflict-checking { display:none; margin-top:10px; align-items:center; gap:8px; font-size:12px; color:var(--gray-400); }
     .conflict-checking.show { display:flex; }
-    .conflict-checking .mini-spinner {
-      width:12px; height:12px; border:2px solid var(--gray-200); border-top-color:var(--blue-500);
-      border-radius:50%; animation:spin .7s linear infinite; flex-shrink:0;
-    }
+    .mini-spinner { width:12px; height:12px; border:2px solid var(--gray-200); border-top-color:var(--blue-500); border-radius:50%; animation:spin .7s linear infinite; flex-shrink:0; }
+
+    /* data source badge */
+    .data-source-badge { display:inline-flex; align-items:center; gap:5px; font-size:10px; font-weight:600; padding:3px 8px; border-radius:10px; margin-top:6px; }
+    .data-source-badge.local { background:#fef9c3; color:#713f12; border:1px solid #fde047; }
+    .data-source-badge.remote { background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; }
 
     /* ── PILLS ── */
     .pill-group { display:flex; flex-wrap:wrap; gap:8px; }
-    .pill {
-      display:inline-flex; align-items:center; gap:6px; padding:7px 16px;
-      border:1.5px solid var(--gray-200); border-radius:40px; font-size:13px;
-      font-weight:400; color:var(--blue-800); background:var(--white);
-      cursor:pointer; transition:all .15s ease; user-select:none;
-    }
+    .pill { display:inline-flex; align-items:center; gap:6px; padding:7px 16px; border:1.5px solid var(--gray-200); border-radius:40px; font-size:13px; font-weight:400; color:var(--blue-800); background:var(--white); cursor:pointer; transition:all .15s ease; user-select:none; }
     .pill:hover { border-color:var(--blue-400); background:var(--blue-50); }
     .pill.active { border-color:var(--blue-600); background:var(--blue-600); color:var(--white); font-weight:500; }
     .pill.error-pill { border-color:var(--danger); }
@@ -214,22 +125,14 @@
     .coffee-options { margin-top:14px; padding-top:14px; border-top:1px dashed #d1d5db; }
     .coffee-item { margin-bottom:12px; }
     .coffee-item label { display:flex; align-items:center; gap:8px; font-size:14px; color:#1e3a5f; }
-    .extra-field { margin-top:10px; }
     .hidden { display:none !important; }
 
-    /* ── FOOTER / NAV ── */
-    .form-footer {
-      padding:24px 40px; background:var(--blue-50); border-top:1px solid var(--blue-100);
-      display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
-    }
+    /* ── FOOTER ── */
+    .form-footer { padding:24px 40px; background:var(--blue-50); border-top:1px solid var(--blue-100); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
     .footer-note { font-size:12px; color:var(--gray-400); line-height:1.55; }
     .footer-note strong { color:var(--blue-700); }
     .nav-btns { display:flex; gap:10px; align-items:center; }
-    .btn {
-      display:inline-flex; align-items:center; gap:8px; padding:11px 22px;
-      border:none; border-radius:var(--radius-md); font-family:'DM Sans',sans-serif;
-      font-size:14px; font-weight:600; cursor:pointer; transition:all .2s; white-space:nowrap;
-    }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 22px; border:none; border-radius:var(--radius-md); font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600; cursor:pointer; transition:all .2s; white-space:nowrap; }
     .btn svg { width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
     .btn-back { background:transparent; color:var(--blue-700); border:1.5px solid var(--blue-200); padding:10px 20px; }
     .btn-back:hover { background:var(--blue-50); border-color:var(--blue-400); }
@@ -238,34 +141,19 @@
     .btn-next:active { transform:scale(.98); }
     .btn-submit { background:var(--blue-600); color:var(--white); box-shadow:0 4px 14px rgba(26,111,194,.35); padding:13px 28px; font-size:15px; }
     .btn-submit:hover { background:var(--blue-700); }
-    .btn-submit:active { transform:scale(.98); }
     .btn-submit:disabled { background:var(--gray-400); cursor:not-allowed; box-shadow:none; transform:none; }
-
     .spinner { display:inline-block; width:15px; height:15px; border:2px solid rgba(255,255,255,.4); border-top-color:white; border-radius:50%; animation:spin .7s linear infinite; }
-
     .progress-bar-wrap { height:3px; background:var(--gray-200); overflow:hidden; }
     .progress-bar { height:100%; background:linear-gradient(90deg, var(--blue-500), var(--blue-400)); transition:width .4s ease; }
-
     .error-banner { margin:0 40px 20px; padding:12px 16px; background:#fef2f2; border:1.5px solid #fca5a5; border-radius:var(--radius-md); font-size:13px; color:#b91c1c; display:none; }
     .error-banner.show { display:block; }
-
-    /* ── PENDING BADGE ── */
-    .pending-badge {
-      display:inline-flex; align-items:center; gap:6px; padding:6px 14px;
-      background:#fef9c3; border:1.5px solid #fde047; border-radius:20px;
-      font-size:12px; font-weight:600; color:#713f12; margin-bottom:16px;
-    }
+    .pending-badge { display:inline-flex; align-items:center; gap:6px; padding:6px 14px; background:#fef9c3; border:1.5px solid #fde047; border-radius:20px; font-size:12px; font-weight:600; color:#713f12; margin-bottom:16px; }
     .pending-badge::before { content:'⏳'; }
-
-    /* ── REVIEW SUMMARY ── */
-    .review-section { padding:28px 40px; border-bottom:1px solid var(--gray-200); }
-    .review-section:last-of-type { border-bottom:none; }
     .review-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.1em; color:var(--blue-400); margin-bottom:14px; }
     .review-row { display:flex; gap:12px; margin-bottom:10px; font-size:13px; }
     .review-row:last-child { margin-bottom:0; }
     .review-key { color:var(--gray-400); min-width:130px; flex-shrink:0; }
     .review-val { color:var(--blue-900); font-weight:500; flex:1; word-break:break-word; }
-
     .layout-guide { display:flex; justify-content:center; margin:20px 0 12px; }
     .layout-guide img { width:90%; max-width:450px; height:auto; border-radius:12px; border:1px solid #ddd; box-shadow:0 2px 8px rgba(0,0,0,.08); }
 
@@ -277,11 +165,7 @@
     .modal-icon svg { width:28px; height:28px; stroke:var(--blue-600); fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
     .modal-box h3 { font-family:'DM Serif Display',serif; font-size:26px; color:var(--blue-900); margin-bottom:10px; }
     .modal-box p  { font-size:14px; color:var(--gray-400); line-height:1.6; margin-bottom:8px; }
-    .modal-pending-note {
-      margin:16px 0 0; padding:12px 14px; background:var(--warning-bg);
-      border:1px solid var(--warning-border); border-radius:var(--radius-md);
-      font-size:13px; color:#92400e; line-height:1.5; text-align:left;
-    }
+    .modal-pending-note { margin:16px 0 0; padding:12px 14px; background:var(--warning-bg); border:1px solid var(--warning-border); border-radius:var(--radius-md); font-size:13px; color:#92400e; line-height:1.5; text-align:left; }
     .modal-pending-note strong { color:var(--warning); }
     .btn-modal-close { margin-top:20px; padding:11px 32px; background:var(--blue-600); color:var(--white); border:none; border-radius:var(--radius-md); font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600; cursor:pointer; transition:background .2s; }
     .btn-modal-close:hover { background:var(--blue-700); }
@@ -290,14 +174,12 @@
     @keyframes fadeUp   { from{opacity:0;transform:translateY(20px)}  to{opacity:1;transform:translateY(0)} }
     @keyframes fadeIn   { from{opacity:0;transform:translateY(-6px)}  to{opacity:1;transform:translateY(0)} }
     @keyframes spin     { to{transform:rotate(360deg)} }
-
     @media (max-width:600px) {
-      .section, .review-section { padding:24px 20px; }
+      .section { padding:24px 20px; }
       .form-footer { padding:18px 20px; flex-direction:column; align-items:stretch; }
       .nav-btns { justify-content:space-between; }
-      .row2,.row3 { grid-template-columns:1fr; }
+      .row3 { grid-template-columns:1fr; }
       .error-banner { margin:0 20px 16px; }
-      .stepper { gap:0; }
       .step-label { font-size:9px; }
     }
   </style>
@@ -307,9 +189,7 @@
 <!-- SUCCESS MODAL -->
 <div class="modal-backdrop" id="successModal">
   <div class="modal-box">
-    <div class="modal-icon">
-      <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-    </div>
+    <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
     <h3>Request sent! / Pedido enviado!</h3>
     <p>Your event request has been successfully registered.</p>
     <p>Sua solicitação foi registrada com sucesso.</p>
@@ -328,56 +208,33 @@
   <p>Fill out the form to request funding for your event.<br>Preencha o formulário para solicitar recursos para seu evento.</p>
 </div>
 
-<!-- STEPPER -->
 <div class="stepper-wrap">
   <div class="stepper">
-    <div class="step-item active" id="step-ind-1">
-      <div class="step-circle">1</div>
-      <div class="step-label">Applicant</div>
-    </div>
-    <div class="step-item" id="step-ind-2">
-      <div class="step-circle">2</div>
-      <div class="step-label">Event Info</div>
-    </div>
-    <div class="step-item" id="step-ind-3">
-      <div class="step-circle">3</div>
-      <div class="step-label">Layout</div>
-    </div>
-    <div class="step-item" id="step-ind-4">
-      <div class="step-circle">4</div>
-      <div class="step-label">Details</div>
-    </div>
+    <div class="step-item active" id="step-ind-1"><div class="step-circle">1</div><div class="step-label">Applicant</div></div>
+    <div class="step-item" id="step-ind-2"><div class="step-circle">2</div><div class="step-label">Event Info</div></div>
+    <div class="step-item" id="step-ind-3"><div class="step-circle">3</div><div class="step-label">Layout</div></div>
+    <div class="step-item" id="step-ind-4"><div class="step-circle">4</div><div class="step-label">Details</div></div>
   </div>
 </div>
 
-<div class="form-card" id="formCard">
-  <div class="progress-bar-wrap">
-    <div class="progress-bar" id="progressBar" style="width:25%"></div>
-  </div>
+<div class="form-card">
+  <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:25%"></div></div>
 
-  <!-- ═══════════ STEP 1 — APPLICANT ═══════════ -->
+  <!-- ═══ STEP 1 ═══ -->
   <div class="step-panel active" id="panel-1">
     <div class="section">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        </div>
-        <div class="section-title-wrap">
-          <h2>Applicant details / Dados do solicitante</h2>
-          <p>Identification information / Informações de identificação</p>
-        </div>
+        <div class="section-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <div class="section-title-wrap"><h2>Applicant details / Dados do solicitante</h2><p>Identification information / Informações de identificação</p></div>
       </div>
-
       <div class="field" id="field-nome">
         <label>Full Name / Nome completo <span class="req">*</span><span class="valid-mark">✓</span></label>
         <input type="text" id="nome" placeholder="Enter your full name / Digite seu nome completo" oninput="validateField('nome','field-nome')">
       </div>
-
       <div class="field" id="field-email">
         <label>Institutional e-mail / E-mail institucional <span class="req">*</span><span class="valid-mark">✓</span></label>
         <input type="email" id="email" placeholder="your@institution.edu" oninput="validateEmail()">
       </div>
-
       <div class="field" id="field-departamento">
         <label>Department / Departamento <span class="req">*</span><span class="valid-mark">✓</span></label>
         <select id="departamento" onchange="onDeptChange()">
@@ -402,33 +259,22 @@
         </div>
       </div>
     </div>
-
     <div class="error-banner" id="errorBanner1"></div>
     <div class="form-footer">
       <p class="footer-note"><strong>Step 1 of 4</strong> — Applicant details</p>
       <div class="nav-btns">
-        <button class="btn btn-next" onclick="goNext(1)">
-          Next / Avançar
-          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
+        <button class="btn btn-next" onclick="goNext(1)">Next / Avançar <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
     </div>
   </div>
 
-  <!-- ═══════════ STEP 2 — EVENT INFO ═══════════ -->
+  <!-- ═══ STEP 2 ═══ -->
   <div class="step-panel" id="panel-2">
-
     <div class="section">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </div>
-        <div class="section-title-wrap">
-          <h2>Event location / Local do evento</h2>
-          <p>Where the event will take place / Onde o evento ocorrerá</p>
-        </div>
+        <div class="section-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="section-title-wrap"><h2>Event location / Local do evento</h2><p>Where the event will take place / Onde o evento ocorrerá</p></div>
       </div>
-
       <div class="field">
         <label>Unit / Unidade <span class="req">*</span></label>
         <div class="pill-group" id="localGroup">
@@ -438,7 +284,6 @@
         </div>
         <p id="local-error" style="font-size:13px;color:var(--danger);margin-top:6px;display:none;">Please select a unit / Selecione uma unidade.</p>
       </div>
-
       <div class="sub-block hidden" id="cfBlock">
         <label>Space at CF / Espaço no CF <span class="req">*</span></label>
         <select id="espacoCF" onchange="toggleCFFields(); scheduleConflictCheck();">
@@ -460,7 +305,6 @@
           <input type="text" id="cfOtherLocation" placeholder="Enter the other location..." oninput="scheduleConflictCheck()">
         </div>
       </div>
-
       <div class="sub-block hidden" id="cjBlock">
         <label>Space at CJ / Espaço no CJ <span class="req">*</span></label>
         <select id="espacoCJ" onchange="toggleCJFields(); scheduleConflictCheck();">
@@ -482,12 +326,10 @@
           <input type="text" id="cjOtherLocation" placeholder="Enter the other location..." oninput="scheduleConflictCheck()">
         </div>
       </div>
-
       <div class="sub-block hidden" id="externoBlock">
         <label>Full address / Endereço completo <span class="req">*</span></label>
         <input type="text" id="enderecoExterno" placeholder="Street, number, neighborhood, city, ZIP" oninput="scheduleConflictCheck()">
       </div>
-
       <div class="row3" style="margin-top:18px;">
         <div class="field" id="field-data">
           <label>Date / Data <span class="req">*</span><span class="valid-mark">✓</span></label>
@@ -502,34 +344,25 @@
           <input type="time" id="horaFim" oninput="validateField('horaFim','field-fim'); scheduleConflictCheck();">
         </div>
       </div>
-
-      <!-- Checking indicator -->
       <div class="conflict-checking" id="conflictChecking">
         <div class="mini-spinner"></div>
         Checking availability... / Verificando disponibilidade...
       </div>
-
-      <!-- ── AVAILABILITY STATUS BOX ── -->
       <div class="availability-status" id="availabilityStatus">
         <div class="status-icon" id="statusIcon"></div>
         <div class="status-text">
           <div class="status-title" id="statusTitle"></div>
           <div class="status-sub" id="statusSub"></div>
+          <div class="data-source-badge" id="dataSourceBadge" style="display:none"></div>
           <ul class="conflict-list" id="conflictList"></ul>
         </div>
       </div>
     </div>
 
-    <!-- Materials -->
     <div class="section">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        </div>
-        <div class="section-title-wrap">
-          <h2>Materials and equipment / Materiais e equipamentos</h2>
-          <p>Select items and specify quantity / Selecione os itens e informe a quantidade</p>
-        </div>
+        <div class="section-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="section-title-wrap"><h2>Materials and equipment / Materiais e equipamentos</h2><p>Select items and specify quantity / Selecione os itens e informe a quantidade</p></div>
       </div>
       <p id="mat-error" style="font-size:13px;color:var(--danger);margin-bottom:10px;display:none;">Please select at least one item / Selecione ao menos um item.</p>
       <div class="material-grid" id="matGrid"></div>
@@ -539,45 +372,31 @@
     <div class="form-footer">
       <p class="footer-note"><strong>Step 2 of 4</strong> — Event information & Materials</p>
       <div class="nav-btns">
-        <button class="btn btn-back" onclick="goBack(2)">
-          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          Back / Voltar
-        </button>
-        <button class="btn btn-next" id="btnNext2" onclick="goNext(2)">
-          Next / Avançar
-          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
+        <button class="btn btn-back" onclick="goBack(2)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Back / Voltar</button>
+        <button class="btn btn-next" onclick="goNext(2)">Next / Avançar <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
     </div>
   </div>
 
-  <!-- ═══════════ STEP 3 — LAYOUT + OPERATIONAL ═══════════ -->
+  <!-- ═══ STEP 3 ═══ -->
   <div class="step-panel" id="panel-3">
-
     <div class="section">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/><line x1="12" y1="14" x2="12" y2="17"/></svg>
-        </div>
-        <div class="section-title-wrap">
-          <h2>Furniture arrangement / Disposição dos móveis</h2>
-          <p>How the room should be set up / Como o espaço deve ser organizado</p>
-        </div>
+        <div class="section-icon"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/><line x1="12" y1="14" x2="12" y2="17"/></svg></div>
+        <div class="section-title-wrap"><h2>Furniture arrangement / Disposição dos móveis</h2><p>How the room should be set up / Como o espaço deve ser organizado</p></div>
       </div>
-
       <div class="layout-guide">
-        <img src="layouts.png " alt="Examples of room layouts"> 
+        <img src="layouts.png" alt="Examples of room layouts">
       </div>
-
       <div class="field">
         <label>Layout <span class="req">*</span></label>
         <div class="pill-group" id="formatoGroup">
-          <label class="pill" onclick="pickRadio(this,'formatoGroup',null)"><input type="radio" name="formato" value="U-shape / Em U"> U-shape / Em U</label>
-          <label class="pill" onclick="pickRadio(this,'formatoGroup',null)"><input type="radio" name="formato" value="Theater style / Auditório"> Theater style / Auditório</label>
-          <label class="pill" onclick="pickRadio(this,'formatoGroup',null)"><input type="radio" name="formato" value="Classroom / Sala de aula"> Classroom / Sala de aula</label>
-          <label class="pill" onclick="pickRadio(this,'formatoGroup',null)"><input type="radio" name="formato" value="Circle seating / Circulo"> Circle seating / Circulo</label>
-          <label class="pill" onclick="pickRadio(this,'formatoGroup',null)"><input type="radio" name="formato" value="semi-circle / semicírculo"> semi-circle / semicírculo</label>
-          <label class="pill" onclick="pickRadio(this,'formatoGroup',null)"><input type="radio" name="formato" value="Boardroom style / Sala de reunião"> Boardroom style / Sala de reunião</label>
+          <label class="pill" onclick="pickRadio(this,'formatoGroup')"><input type="radio" name="formato" value="U-shape / Em U"> U-shape / Em U</label>
+          <label class="pill" onclick="pickRadio(this,'formatoGroup')"><input type="radio" name="formato" value="Theater style / Auditório"> Theater style / Auditório</label>
+          <label class="pill" onclick="pickRadio(this,'formatoGroup')"><input type="radio" name="formato" value="Classroom / Sala de aula"> Classroom / Sala de aula</label>
+          <label class="pill" onclick="pickRadio(this,'formatoGroup')"><input type="radio" name="formato" value="Circle seating / Circulo"> Circle seating / Circulo</label>
+          <label class="pill" onclick="pickRadio(this,'formatoGroup')"><input type="radio" name="formato" value="semi-circle / semicírculo"> semi-circle / semicírculo</label>
+          <label class="pill" onclick="pickRadio(this,'formatoGroup')"><input type="radio" name="formato" value="Boardroom style / Sala de reunião"> Boardroom style / Sala de reunião</label>
           <label class="pill" onclick="pickRadio(this,'formatoGroup','formatoOutrasBlock')"><input type="radio" name="formato" value="Other"> Other / Outro</label>
         </div>
         <p id="formato-error" style="font-size:13px;color:var(--danger);margin-top:6px;display:none;">Please select a layout / Selecione uma disposição.</p>
@@ -587,710 +406,770 @@
         </div>
       </div>
     </div>
-
     <div class="section">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-        </div>
-        <div class="section-title-wrap">
-          <h2>Operational team / Equipe operacional</h2>
-          <p>Cleaning, security, maintenance and support / Limpeza, segurança, manutenção e apoio</p>
-        </div>
+        <div class="section-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="section-title-wrap"><h2>Operational team / Equipe operacional</h2><p>Cleaning, security, maintenance and support / Limpeza, segurança, manutenção e apoio</p></div>
       </div>
-
       <div class="field">
         <label>Do you need operational staff? / Precisa de equipe operacional? <span class="req">*</span></label>
         <div class="pill-group" id="opYesNo">
-          <label class="pill" onclick="pickOp(this, true)"><input type="radio" name="op" value="Yes / Sim"> Yes / Sim</label>
-          <label class="pill" onclick="pickOp(this, false)"><input type="radio" name="op" value="No / Não"> No / Não</label>
+          <label class="pill" onclick="pickOp(this,true)"><input type="radio" name="op" value="Yes / Sim"> Yes / Sim</label>
+          <label class="pill" onclick="pickOp(this,false)"><input type="radio" name="op" value="No / Não"> No / Não</label>
         </div>
         <p id="op-error" style="font-size:13px;color:var(--danger);margin-top:6px;display:none;">Please answer this question / Responda esta pergunta.</p>
       </div>
-
       <div class="sub-block hidden" id="opBlock">
         <span class="sub-label">Select staff and quantity / Selecione os profissionais e a quantidade:</span>
         <p id="opteam-error" style="font-size:13px;color:var(--danger);margin-bottom:8px;display:none;">Select at least one / Selecione ao menos um.</p>
         <div class="material-grid" id="opGrid"></div>
       </div>
     </div>
-
     <div class="error-banner" id="errorBanner3"></div>
     <div class="form-footer">
       <p class="footer-note"><strong>Step 3 of 4</strong> — Layout & operational team</p>
       <div class="nav-btns">
-        <button class="btn btn-back" onclick="goBack(3)">
-          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          Back / Voltar
-        </button>
-        <button class="btn btn-next" onclick="goNext(3)">
-          Next / Avançar
-          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
+        <button class="btn btn-back" onclick="goBack(3)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Back / Voltar</button>
+        <button class="btn btn-next" onclick="goNext(3)">Next / Avançar <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
     </div>
   </div>
 
-  <!-- ═══════════ STEP 4 — DETAILS + REVIEW + SUBMIT ═══════════ -->
+  <!-- ═══ STEP 4 ═══ -->
   <div class="step-panel" id="panel-4">
-
     <div class="section">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="16" y1="13" x2="8" y2="13"/>
-            <line x1="16" y1="17" x2="8" y2="17"/>
-          </svg>
-        </div>
-        <div class="section-title-wrap">
-          <h2>Details and notes / Detalhes e observações</h2>
-          <p>Additional event information / Informações complementares do evento</p>
-        </div>
+        <div class="section-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div class="section-title-wrap"><h2>Details and notes / Detalhes e observações</h2><p>Additional event information / Informações complementares do evento</p></div>
       </div>
       <div class="field">
         <label>Notes / Observações</label>
         <textarea id="observacoes" placeholder="Describe special needs, accessibility, approximate number of participants, event theme or any relevant information..."></textarea>
       </div>
     </div>
-
-    <!-- Review Summary -->
     <div class="section" style="background:var(--blue-50);">
       <div class="section-header">
-        <div class="section-icon" style="background:var(--blue-100);">
-          <svg viewBox="0 0 24 24" style="stroke:var(--blue-700)"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        </div>
-        <div class="section-title-wrap">
-          <h2>Review / Resumo da solicitação</h2>
-          <p>Please confirm your information / Confirme suas informações</p>
-        </div>
+        <div class="section-icon" style="background:var(--blue-100);"><svg viewBox="0 0 24 24" style="stroke:var(--blue-700)"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div class="section-title-wrap"><h2>Review / Resumo da solicitação</h2><p>Please confirm your information / Confirme suas informações</p></div>
       </div>
-
       <div class="pending-badge">Pending approval / Aguardando aprovação</div>
-
       <div id="reviewContent"></div>
     </div>
-
     <div class="error-banner" id="errorBanner4"></div>
     <div class="form-footer">
-      <p class="footer-note">
-        <strong>*</strong> All fields marked are required.<br>
-        <span style="color:var(--blue-500);">You will receive an email once approved / Você receberá um email de confirmação.</span>
-      </p>
+      <p class="footer-note"><strong>*</strong> All fields marked are required.<br><span style="color:var(--blue-500);">You will receive an email once approved / Você receberá um email de confirmação.</span></p>
       <div class="nav-btns">
-        <button class="btn btn-back" onclick="goBack(4)">
-          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          Back / Voltar
-        </button>
-        <button class="btn btn-submit" id="btnSubmit" onclick="enviarFormulario()">
-          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          Send request / Enviar
-        </button>
+        <button class="btn btn-back" onclick="goBack(4)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Back / Voltar</button>
+        <button class="btn btn-submit" id="btnSubmit" onclick="enviarFormulario()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send request / Enviar</button>
       </div>
     </div>
   </div>
-
-</div><!-- /form-card -->
+</div>
 
 <script>
-  // ── CONFIG ──────────────────────────────────────────────────────
-  // ⚠ Substitua pela URL do seu Apps Script após publicar
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw31Jyn0GBokWBoOwhnC11QG8ZYLK-VMgMcpAIoYNJNu78as6qUlKkZom6Jx5zqOREZ/exec';
+// ══════════════════════════════════════════════════════════════
+//  CONFIG
+// ══════════════════════════════════════════════════════════════
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwewWpIUh4Tc3fL5_3lGDdMKQaTtf8yz6yOSs6eCS2KFomAqWKqYCZtuGu6Ks6yEZVe/exec';
+const LS_KEY = 'eventRequests_v1'; // chave no localStorage
 
-  const MATERIAIS = [
-    "Blue tables / Mesas azul","Exam tables / Mesas para exame","Coffee tables / Mesas de café",
-    "Disposable / Descartáveis","Cup / Xícara","Dishes / Pratos","Cutlery / Talheres",
-    "Desk / Carteira","Black Chair / Cadeira Preta","Sound / Som","Projector / Projetor",
-    "Dump / Lixeira","Tablecloth / Toalha de mesa","Microphone / Microfone","Carpet / Tapete",
-    "Notebook","Other / Outros"
+const MATERIAIS = [
+  "Blue tables / Mesas azul","Exam tables / Mesas para exame","Coffee tables / Mesas de café",
+  "Disposable / Descartáveis","Cup / Xícara","Dishes / Pratos","Cutlery / Talheres",
+  "Desk / Carteira","Black Chair / Cadeira Preta","Sound / Som","Projector / Projetor",
+  "Dump / Lixeira","Tablecloth / Toalha de mesa","Microphone / Microfone","Carpet / Tapete",
+  "Notebook","Other / Outros"
+];
+const OPERACIONAL = [
+  "Cleaning / Limpeza","Security / Segurança","Maintenance / Manutenção",
+  "Receptionist / Recepcionista","TI support / Suporte de TI","Other / Outros"
+];
+
+let currentStep = 1;
+const TOTAL_STEPS = 4;
+let conflictDebounceTimer = null;
+let hasConflict = false;
+let jsonpCallbackCounter = 0;
+
+// ══════════════════════════════════════════════════════════════
+//  LOCAL STORAGE — banco de eventos interno
+// ══════════════════════════════════════════════════════════════
+
+/** Lê todos os eventos salvos localmente */
+function lsGetEvents() {
+  try {
+    return JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+  } catch(e) { return []; }
+}
+
+/** Salva um evento no localStorage */
+function lsSaveEvent(ev) {
+  try {
+    const events = lsGetEvents();
+    events.push(ev);
+    localStorage.setItem(LS_KEY, JSON.stringify(events));
+  } catch(e) { /* silencioso — localStorage pode estar desativado */ }
+}
+
+/**
+ * Verifica conflito nos eventos do localStorage.
+ * Retorna array de strings descrevendo conflitos.
+ */
+function lsCheckConflicts(unit, space, date, start, end) {
+  const events = lsGetEvents();
+  const conflicts = [];
+
+  const normUnit  = unit.trim().toLowerCase();
+  const normSpace = space.trim().toLowerCase();
+  // Converte YYYY-MM-DD → DD/MM/YYYY para comparação
+  const dateFmt = date.includes('-')
+    ? date.split('-').reverse().join('/')
+    : date;
+
+  function toMin(t) {
+    if (!t) return 0;
+    t = String(t).replace('AM','').replace('PM','').trim();
+    const [h,m] = t.split(':').map(Number);
+    return h * 60 + (m || 0);
+  }
+
+  const startMin = toMin(start);
+  const endMin   = toMin(end);
+
+  for (const ev of events) {
+    // Ignora negados/cancelados
+    const st = (ev.status || '').toLowerCase();
+    if (st === 'negado' || st === 'cancelado') continue;
+
+    // Mesma unidade + espaço + data
+    if ((ev.unit  || '').toLowerCase() !== normUnit)  continue;
+    if ((ev.space || '').toLowerCase() !== normSpace) continue;
+    const evDate = ev.date || '';
+    if (evDate !== dateFmt && evDate !== date)        continue;
+
+    // Sobreposição de horário
+    const evStart = toMin(ev.start);
+    const evEnd   = toMin(ev.end);
+    if (startMin < evEnd && endMin > evStart) {
+      conflicts.push(
+        `${evDate} das ${ev.start} às ${ev.end} — ${ev.nome || 'Desconhecido'} [local]`
+      );
+    }
+  }
+  return conflicts;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  CONFLICT CHECK — LOCAL PRIMEIRO, APPS SCRIPT EM PARALELO
+// ══════════════════════════════════════════════════════════════
+
+function scheduleConflictCheck() {
+  clearTimeout(conflictDebounceTimer);
+  resetAvailabilityUI();
+
+  const loc   = getCurrentUnitSpace();
+  const date  = document.getElementById('dataEvento').value;
+  const start = document.getElementById('horaInicio').value;
+  const end   = document.getElementById('horaFim').value;
+
+  if (!loc || !date || !start || !end) return;
+
+  // Verifica localmente de imediato (sem esperar rede)
+  const localConflicts = lsCheckConflicts(loc.unit, loc.space, date, start, end);
+  if (localConflicts.length > 0) {
+    showConflict(localConflicts, 'local');
+    return; // já bloqueado, não precisa checar online
+  }
+
+  // Mostra "verificando..." e tenta Apps Script em paralelo
+  document.getElementById('conflictChecking').classList.add('show');
+  conflictDebounceTimer = setTimeout(() => {
+    checkConflictsJSONP(loc, date, start, end);
+  }, 600);
+}
+
+function resetAvailabilityUI() {
+  hasConflict = false;
+  const box = document.getElementById('availabilityStatus');
+  box.classList.remove('show','available','unavailable');
+  document.getElementById('conflictList').innerHTML = '';
+  document.getElementById('dataSourceBadge').style.display = 'none';
+}
+
+function showConflict(conflicts, source) {
+  hasConflict = true;
+  document.getElementById('conflictChecking').classList.remove('show');
+
+  const box   = document.getElementById('availabilityStatus');
+  const icon  = document.getElementById('statusIcon');
+  const title = document.getElementById('statusTitle');
+  const sub   = document.getElementById('statusSub');
+  const badge = document.getElementById('dataSourceBadge');
+  const list  = document.getElementById('conflictList');
+
+  list.innerHTML = '';
+  box.classList.add('show','unavailable');
+  icon.textContent  = '✕';
+  title.textContent = 'Já existe um evento nesse horário, dia e local';
+  sub.textContent   = 'There is already an event at this time, date and location';
+
+  if (source === 'local') {
+    badge.style.display = 'inline-flex';
+    badge.className = 'data-source-badge local';
+    badge.textContent = '📱 Dados locais do dispositivo';
+  } else {
+    badge.style.display = 'inline-flex';
+    badge.className = 'data-source-badge remote';
+    badge.textContent = '☁️ Dados da planilha online';
+  }
+
+  conflicts.forEach(c => {
+    const li = document.createElement('li');
+    li.textContent = c;
+    list.appendChild(li);
+  });
+}
+
+function showAvailable(source) {
+  hasConflict = false;
+  document.getElementById('conflictChecking').classList.remove('show');
+
+  const box   = document.getElementById('availabilityStatus');
+  const icon  = document.getElementById('statusIcon');
+  const title = document.getElementById('statusTitle');
+  const sub   = document.getElementById('statusSub');
+  const badge = document.getElementById('dataSourceBadge');
+
+  box.classList.add('show','available');
+  icon.textContent  = '✓';
+  title.textContent = 'Horário disponível!';
+  sub.textContent   = 'This slot is available / Este horário está disponível';
+
+  if (source === 'remote') {
+    badge.style.display = 'inline-flex';
+    badge.className = 'data-source-badge remote';
+    badge.textContent = '☁️ Confirmado na planilha online';
+  } else {
+    badge.style.display = 'inline-flex';
+    badge.className = 'data-source-badge local';
+    badge.textContent = '📱 Sem conflito nos dados locais';
+  }
+}
+
+function checkConflictsJSONP(loc, date, start, end) {
+  const cbName = '__conflictCb' + (++jsonpCallbackCounter);
+
+  const timeout = setTimeout(() => {
+    cleanup();
+    document.getElementById('conflictChecking').classList.remove('show');
+    // Apps Script não respondeu — confia na verificação local que já passou
+    showAvailable('local');
+  }, 7000);
+
+  function cleanup() {
+    delete window[cbName];
+    const old = document.getElementById('jsonp-conflict');
+    if (old) old.remove();
+    clearTimeout(timeout);
+  }
+
+  window[cbName] = function(data) {
+    cleanup();
+    // Se o Apps Script retornar conflito, prevalece
+    if (data && data.conflicts && data.conflicts.length > 0) {
+      showConflict(data.conflicts, 'remote');
+      // Salva os conflitos remotos no localStorage para próximas consultas
+      // (não salva aqui pois não são eventos novos, apenas sincroniza o conhecimento)
+    } else {
+      showAvailable('remote');
+    }
+  };
+
+  const url = APPS_SCRIPT_URL
+    + '?action=checkConflicts'
+    + '&callback=' + cbName
+    + '&unit='  + encodeURIComponent(loc.unit)
+    + '&space=' + encodeURIComponent(loc.space)
+    + '&date='  + encodeURIComponent(date)
+    + '&start=' + encodeURIComponent(start)
+    + '&end='   + encodeURIComponent(end);
+
+  const script = document.createElement('script');
+  script.id  = 'jsonp-conflict';
+  script.src = url;
+  script.onerror = () => {
+    cleanup();
+    document.getElementById('conflictChecking').classList.remove('show');
+    // Erro de rede — mantém resultado local
+    showAvailable('local');
+  };
+  document.head.appendChild(script);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  GET CURRENT UNIT + SPACE
+// ══════════════════════════════════════════════════════════════
+function getCurrentUnitSpace() {
+  const localPill = document.querySelector('#localGroup .pill.active input');
+  if (!localPill) return null;
+  const unit = localPill.value;
+
+  if (unit === 'CF') {
+    const v = document.getElementById('espacoCF').value;
+    if (!v) return null;
+    let space = v;
+    if (v === 'classroom') {
+      const num = document.getElementById('cfClassroomNumber').value.trim();
+      space = 'Classroom / Sala de aula' + (num ? ' – ' + num : '');
+    } else if (v === 'other') {
+      space = document.getElementById('cfOtherLocation').value.trim() || 'Other / Outro';
+    }
+    return { unit: 'CF', space };
+  }
+  if (unit === 'CJ') {
+    const v = document.getElementById('espacoCJ').value;
+    if (!v) return null;
+    let space = v;
+    if (v === 'classroom') {
+      const num = document.getElementById('cjClassroomNumber').value.trim();
+      space = 'Classroom / Sala de aula' + (num ? ' – ' + num : '');
+    } else if (v === 'other') {
+      space = document.getElementById('cjOtherLocation').value.trim() || 'Other / Outro';
+    }
+    return { unit: 'CJ', space };
+  }
+  if (unit === 'External / Externo') {
+    return { unit: 'External / Externo', space: document.getElementById('enderecoExterno').value.trim() || '' };
+  }
+  return null;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  BUILD GRIDS
+// ══════════════════════════════════════════════════════════════
+function buildGrid(containerId, items, prefix) {
+  const grid = document.getElementById(containerId);
+  grid.innerHTML = '';
+  items.forEach((item, index) => {
+    const safeId = `${prefix}_${index}`;
+    const div = document.createElement('div');
+    div.className = 'material-card';
+    let extraHTML = '';
+    if (item.includes('Other')) {
+      extraHTML += `<div class="hidden" id="${safeId}_other_wrap"><input type="text" id="${safeId}_other" placeholder="Specify / Especifique..." class="qty-input"></div>`;
+    }
+    if (item.includes('Coffee tables')) {
+      extraHTML += `<div class="coffee-options hidden" id="${safeId}_coffee">
+        <div class="coffee-item"><label><input type="checkbox" class="coffee-check" value="Coffee / Café☕"> Coffee / Café☕</label><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
+        <div class="coffee-item"><label><input type="checkbox" class="coffee-check" value="Tea / Chá🍵"> Tea / Chá🍵</label><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
+        <div class="coffee-item"><label><input type="checkbox" class="coffee-check" value="Juice / Suco🧃"> Juice / Suco🧃</label><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
+        <div class="coffee-item"><label><input type="checkbox" class="coffee-check" value="Milk / Leite🥛"> Milk / Leite🥛</label><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
+        <div class="coffee-item"><label><input type="checkbox" class="coffee-check" value="Water / Água🫗"> Water / Água🫗</label><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
+        <div class="coffee-item"><label><input type="checkbox" class="coffee-check food-option" value="Food / Comida🥐"> Food / Comida🥐</label><input type="text" placeholder="Specify food..." class="qty-input hidden food-text"><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
+        <div class="coffee-item"><label><input type="checkbox" class="coffee-check other-option" value="Other / Outros">Other / Outros</label><input type="text" placeholder="Specify..." class="qty-input hidden other-text"><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
+      </div>`;
+    }
+    div.innerHTML = `
+      <label class="material-label">
+        <div class="material-top">
+          <input type="checkbox" value="${item}" id="${safeId}">
+          <span>${item}</span>
+        </div>
+        <input type="number" min="1" placeholder="Qty" class="qty-input hidden" id="${safeId}_qty">
+      </label>${extraHTML}`;
+    grid.appendChild(div);
+
+    const cb  = div.querySelector(`#${safeId}`);
+    const qty = div.querySelector(`#${safeId}_qty`);
+    cb.addEventListener('change', () => {
+      qty.classList.toggle('hidden', !cb.checked);
+      if (item.includes('Other'))        document.getElementById(`${safeId}_other_wrap`).classList.toggle('hidden', !cb.checked);
+      if (item.includes('Coffee tables')) document.getElementById(`${safeId}_coffee`).classList.toggle('hidden', !cb.checked);
+    });
+    div.querySelectorAll('.coffee-check').forEach(chk => {
+      chk.addEventListener('change', () => {
+        const p = chk.closest('.coffee-item');
+        p.querySelector('.coffee-qty').classList.toggle('hidden', !chk.checked);
+        if (chk.classList.contains('food-option'))  p.querySelector('.food-text').classList.toggle('hidden', !chk.checked);
+        if (chk.classList.contains('other-option')) p.querySelector('.other-text').classList.toggle('hidden', !chk.checked);
+      });
+    });
+  });
+}
+buildGrid('matGrid', MATERIAIS, 'mat');
+buildGrid('opGrid',  OPERACIONAL, 'op');
+
+// ══════════════════════════════════════════════════════════════
+//  COLLECT GRID
+// ══════════════════════════════════════════════════════════════
+function collectGrid(prefix, lista) {
+  const out = [];
+  lista.forEach((item, i) => {
+    const cb = document.getElementById(`${prefix}_${i}`);
+    if (!cb || !cb.checked) return;
+    const qty = document.getElementById(`${prefix}_${i}_qty`)?.value || 1;
+    let texto = `${item} (x${qty})`;
+    if (item.includes('Other')) {
+      const t = document.getElementById(`${prefix}_${i}_other`)?.value?.trim();
+      if (t) texto = `Other: ${t} (x${qty})`;
+    }
+    if (item.includes('Coffee tables')) {
+      const wrap = document.getElementById(`${prefix}_${i}_coffee`);
+      const ci = [];
+      wrap.querySelectorAll('.coffee-item').forEach(row => {
+        const chk = row.querySelector('.coffee-check');
+        if (!chk.checked) return;
+        const cq = row.querySelector('.coffee-qty')?.value || 1;
+        let it = `${chk.value} (x${cq})`;
+        if (chk.classList.contains('food-option'))  { const ft = row.querySelector('.food-text')?.value?.trim();  if (ft) it += ` - ${ft}`; }
+        if (chk.classList.contains('other-option')) { const ot = row.querySelector('.other-text')?.value?.trim(); if (ot) it += ` - ${ot}`; }
+        ci.push(it);
+      });
+      if (ci.length) texto += ` => [ ${ci.join(', ')} ]`;
+    }
+    out.push(texto);
+  });
+  return out.join(' | ');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  DEPT
+// ══════════════════════════════════════════════════════════════
+function onDeptChange() {
+  const dept = document.getElementById('departamento').value;
+  document.getElementById('yearBlock').classList.toggle('hidden', dept !== 'Academic');
+  if (dept !== 'Academic') document.getElementById('academicYear').value = '';
+  document.getElementById('otherDepBlock').classList.toggle('hidden', dept !== 'Other');
+  if (dept !== 'Other') document.getElementById('otherDepartment').value = '';
+}
+
+// ══════════════════════════════════════════════════════════════
+//  VALIDATION
+// ══════════════════════════════════════════════════════════════
+function validateField(id, fieldId) {
+  const el = document.getElementById(id);
+  const f  = document.getElementById(fieldId);
+  el.classList.remove('error-field');
+  f.classList.toggle('is-valid', el.value.trim() !== '');
+}
+function validateEmail() {
+  const el = document.getElementById('email');
+  const f  = document.getElementById('field-email');
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+  el.classList.toggle('error-field', !ok && el.value.length > 0);
+  f.classList.toggle('is-valid', ok);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  PILL HELPERS
+// ══════════════════════════════════════════════════════════════
+function pickRadio(pill, groupId, blockId) {
+  document.querySelectorAll(`#${groupId} .pill`).forEach(p => p.classList.remove('active','error-pill'));
+  pill.classList.add('active');
+  if (groupId === 'formatoGroup') {
+    const val = pill.querySelector('input').value;
+    document.getElementById('formatoOutrasBlock').classList.toggle('hidden', val !== 'Other');
+    document.getElementById('formato-error').style.display = 'none';
+  }
+}
+function pickLocal(pill, local) {
+  document.querySelectorAll('#localGroup .pill').forEach(p => p.classList.remove('active','error-pill'));
+  pill.classList.add('active');
+  ['cfBlock','cjBlock','externoBlock'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  if (local === 'cf')       document.getElementById('cfBlock').classList.remove('hidden');
+  else if (local === 'cj')  document.getElementById('cjBlock').classList.remove('hidden');
+  else                      document.getElementById('externoBlock').classList.remove('hidden');
+  document.getElementById('local-error').style.display = 'none';
+  document.getElementById('espacoCF').value = '';
+  document.getElementById('espacoCJ').value = '';
+  ['cfClassroomBlock','cfOtherBlock','cjClassroomBlock','cjOtherBlock'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  resetAvailabilityUI();
+  scheduleConflictCheck();
+}
+function pickOp(pill, showTeam) {
+  document.querySelectorAll('#opYesNo .pill').forEach(p => p.classList.remove('active','error-pill'));
+  pill.classList.add('active');
+  document.getElementById('opBlock').classList.toggle('hidden', !showTeam);
+  document.getElementById('op-error').style.display = 'none';
+}
+function toggleCFFields() {
+  const v = document.getElementById('espacoCF').value;
+  document.getElementById('cfClassroomBlock').classList.toggle('hidden', v !== 'classroom');
+  document.getElementById('cfOtherBlock').classList.toggle('hidden', v !== 'other');
+}
+function toggleCJFields() {
+  const v = document.getElementById('espacoCJ').value;
+  document.getElementById('cjClassroomBlock').classList.toggle('hidden', v !== 'classroom');
+  document.getElementById('cjOtherBlock').classList.toggle('hidden', v !== 'other');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  STEP NAVIGATION
+// ══════════════════════════════════════════════════════════════
+function showBanner(id, msg) {
+  const b = document.getElementById(id);
+  b.textContent = msg;
+  b.classList.add('show');
+  b.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+function hideBanner(id) { document.getElementById(id).classList.remove('show'); }
+
+function validateStep(step) {
+  const errors = [];
+
+  if (step === 1) {
+    hideBanner('errorBanner1');
+    if (!document.getElementById('nome').value.trim())  { document.getElementById('nome').classList.add('error-field'); errors.push('Full Name'); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value.trim())) { document.getElementById('email').classList.add('error-field'); errors.push('E-mail'); }
+    const dept = document.getElementById('departamento').value;
+    if (!dept) { document.getElementById('departamento').classList.add('error-field'); errors.push('Department'); }
+    if (dept === 'Other' && !document.getElementById('otherDepartment').value.trim()) { document.getElementById('otherDepartment').classList.add('error-field'); errors.push('Other Department'); }
+    if (dept === 'Academic' && !document.getElementById('academicYear').value.trim()) { document.getElementById('academicYear').classList.add('error-field'); errors.push('Academic Year'); }
+    if (errors.length) { showBanner('errorBanner1', `⚠ Please fill in: ${errors.join(', ')}.`); return false; }
+  }
+
+  if (step === 2) {
+    hideBanner('errorBanner2');
+
+    // ── BLOQUEIO POR CONFLITO ───────────────────────────────
+    if (hasConflict) {
+      showBanner('errorBanner2',
+        '🚫 Já existe um evento nesse horário, dia e local. ' +
+        'É impossível continuar. Escolha outro horário, data ou espaço. / ' +
+        'There is already an event at this time, date and location. Please choose differently.');
+      return false;
+    }
+
+    const localPill = document.querySelector('#localGroup .pill.active input');
+    if (!localPill) { document.getElementById('local-error').style.display = 'block'; errors.push('Unit'); }
+    else {
+      const lv = localPill.value;
+      if (lv === 'CF') {
+        if (!document.getElementById('espacoCF').value) { document.getElementById('espacoCF').classList.add('error-field'); errors.push('CF Space'); }
+        if (document.getElementById('espacoCF').value === 'classroom' && !document.getElementById('cfClassroomNumber').value.trim()) { document.getElementById('cfClassroomNumber').classList.add('error-field'); errors.push('Classroom number'); }
+      }
+      if (lv === 'CJ') {
+        if (!document.getElementById('espacoCJ').value) { document.getElementById('espacoCJ').classList.add('error-field'); errors.push('CJ Space'); }
+        if (document.getElementById('espacoCJ').value === 'classroom' && !document.getElementById('cjClassroomNumber').value.trim()) { document.getElementById('cjClassroomNumber').classList.add('error-field'); errors.push('Classroom number'); }
+      }
+      if (lv === 'External / Externo' && !document.getElementById('enderecoExterno').value.trim()) { document.getElementById('enderecoExterno').classList.add('error-field'); errors.push('Address'); }
+    }
+    if (!document.getElementById('dataEvento').value)  { document.getElementById('dataEvento').classList.add('error-field');  errors.push('Date'); }
+    if (!document.getElementById('horaInicio').value)  { document.getElementById('horaInicio').classList.add('error-field');  errors.push('Start time'); }
+    if (!document.getElementById('horaFim').value)     { document.getElementById('horaFim').classList.add('error-field');     errors.push('End time'); }
+    const ini = document.getElementById('horaInicio').value;
+    const fim = document.getElementById('horaFim').value;
+    if (ini && fim && fim <= ini) { document.getElementById('horaFim').classList.add('error-field'); errors.push('End time must be after start time'); }
+    if (!collectGrid('mat', MATERIAIS)) { document.getElementById('mat-error').style.display = 'block'; errors.push('Materials'); }
+    else document.getElementById('mat-error').style.display = 'none';
+    if (errors.length) { showBanner('errorBanner2', `⚠ Please fill in: ${errors.join(', ')}.`); return false; }
+  }
+
+  if (step === 3) {
+    hideBanner('errorBanner3');
+    const fp = document.querySelector('#formatoGroup .pill.active input');
+    if (!fp) { document.getElementById('formato-error').style.display = 'block'; errors.push('Layout'); }
+    else if (fp.value === 'Other' && !document.getElementById('formatoOutrasTexto').value.trim()) { document.getElementById('formatoOutrasTexto').classList.add('error-field'); errors.push('Layout description'); }
+    const op = document.querySelector('#opYesNo .pill.active input');
+    if (!op) { document.getElementById('op-error').style.display = 'block'; errors.push('Operational (yes/no)'); }
+    else if (op.value.startsWith('Yes') && !collectGrid('op', OPERACIONAL)) { document.getElementById('opteam-error').style.display = 'block'; errors.push('Operational staff'); }
+    else document.getElementById('opteam-error').style.display = 'none';
+    if (errors.length) { showBanner('errorBanner3', `⚠ Please fill in: ${errors.join(', ')}.`); return false; }
+  }
+
+  return true;
+}
+
+function goNext(step) {
+  if (!validateStep(step)) return;
+  document.querySelectorAll('.error-field').forEach(el => el.classList.remove('error-field'));
+  if (step === 3) buildReview();
+  setStep(step + 1);
+}
+function goBack(step) { setStep(step - 1); }
+function setStep(n) {
+  currentStep = n;
+  document.querySelectorAll('.step-panel').forEach((p, i) => p.classList.toggle('active', i + 1 === n));
+  for (let i = 1; i <= TOTAL_STEPS; i++) {
+    const ind = document.getElementById(`step-ind-${i}`);
+    ind.classList.remove('active','done');
+    if (i === n)     ind.classList.add('active');
+    else if (i < n)  ind.classList.add('done');
+  }
+  document.getElementById('progressBar').style.width = ((n / TOTAL_STEPS) * 100) + '%';
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  BUILD REVIEW
+// ══════════════════════════════════════════════════════════════
+function buildReview() {
+  const nome  = document.getElementById('nome').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const dept  = document.getElementById('departamento').value;
+  let deptFinal = dept === 'Other' ? (document.getElementById('otherDepartment').value.trim() || dept) : dept;
+  const ay = document.getElementById('academicYear').value.trim();
+  if (ay) deptFinal += ` — ${ay}`;
+
+  const localPill = document.querySelector('#localGroup .pill.active input');
+  const localVal  = localPill ? localPill.value : '';
+  let espaco = '';
+  if (localVal === 'CF') {
+    const v = document.getElementById('espacoCF').value;
+    espaco = v === 'classroom'
+      ? `Classroom${document.getElementById('cfClassroomNumber').value ? ' – '+document.getElementById('cfClassroomNumber').value : ''}`
+      : v === 'other' ? (document.getElementById('cfOtherLocation').value || 'Other') : v;
+  } else if (localVal === 'CJ') {
+    const v = document.getElementById('espacoCJ').value;
+    espaco = v === 'classroom'
+      ? `Classroom${document.getElementById('cjClassroomNumber').value ? ' – '+document.getElementById('cjClassroomNumber').value : ''}`
+      : v === 'other' ? (document.getElementById('cjOtherLocation').value || 'Other') : v;
+  } else espaco = document.getElementById('enderecoExterno').value.trim();
+
+  const data = document.getElementById('dataEvento').value;
+  let dataFmt = data;
+  if (data && data.includes('-')) { const [y,m,d] = data.split('-'); dataFmt = `${d}/${m}/${y}`; }
+
+  const fp = document.querySelector('#formatoGroup .pill.active input');
+  let layout = fp ? fp.value : '';
+  if (layout === 'Other') layout = `Other: ${document.getElementById('formatoOutrasTexto').value.trim()}`;
+
+  const matsStr = collectGrid('mat', MATERIAIS);
+  const op = document.querySelector('#opYesNo .pill.active input');
+  let opStr = op ? op.value : '';
+  if (opStr && opStr.startsWith('Yes')) { const ts = collectGrid('op', OPERACIONAL); if (ts) opStr = ts; }
+
+  const rows = [
+    ['👤 Applicant',   [['Name',nome],['E-mail',email],['Department',deptFinal]]],
+    ['📍 Event',       [['Unit',localVal],['Space',espaco],['Date',dataFmt],['Start',document.getElementById('horaInicio').value],['End',document.getElementById('horaFim').value],['Layout',layout]]],
+    ['📦 Materials',   [['Items',matsStr]]],
+    ['🧹 Operational', [['Team',opStr]]],
   ];
+  let html = '';
+  rows.forEach(([label, pairs]) => {
+    html += `<div style="margin-bottom:18px;"><div class="review-label">${label}</div>`;
+    pairs.forEach(([key, val]) => { if (val) html += `<div class="review-row"><span class="review-key">${key}</span><span class="review-val">${val}</span></div>`; });
+    html += '</div>';
+  });
+  document.getElementById('reviewContent').innerHTML = html;
+}
 
-  const OPERACIONAL = [
-    "Cleaning / Limpeza","Security / Segurança","Maintenance / Manutenção",
-    "Receptionist / Recepcionista","TI support / Suporte de TI","Other / Outros"
-  ];
+// ══════════════════════════════════════════════════════════════
+//  SUBMIT
+// ══════════════════════════════════════════════════════════════
+async function enviarFormulario() {
+  hideBanner('errorBanner4');
 
-  let currentStep = 1;
-  const TOTAL_STEPS = 4;
+  const nome  = document.getElementById('nome').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const dept  = document.getElementById('departamento').value;
+  let departmentFinal = dept === 'Other' ? (document.getElementById('otherDepartment').value.trim() || dept) : dept;
+  const ay = document.getElementById('academicYear').value.trim();
 
-  // ── CONFLICT CHECK STATE ────────────────────────────────────────
-  let conflictDebounceTimer = null;
-  let hasConflict = false;
-  let jsonpCallbackCounter = 0;
+  const localPill = document.querySelector('#localGroup .pill.active input');
+  const localVal  = localPill ? localPill.value : '';
+  let espaco = '';
+  if (localVal === 'CF') {
+    const v = document.getElementById('espacoCF').value;
+    espaco = v === 'classroom'
+      ? `Classroom / Sala de aula${document.getElementById('cfClassroomNumber').value ? ' – '+document.getElementById('cfClassroomNumber').value : ''}`
+      : v === 'other' ? (document.getElementById('cfOtherLocation').value || 'Other') : v;
+  } else if (localVal === 'CJ') {
+    const v = document.getElementById('espacoCJ').value;
+    espaco = v === 'classroom'
+      ? `Classroom / Sala de aula${document.getElementById('cjClassroomNumber').value ? ' – '+document.getElementById('cjClassroomNumber').value : ''}`
+      : v === 'other' ? (document.getElementById('cjOtherLocation').value || 'Other') : v;
+  } else espaco = document.getElementById('enderecoExterno').value.trim();
 
-  // ── BUILD GRIDS ─────────────────────────────────────────────────
-  function buildGrid(containerId, items, prefix) {
-    const grid = document.getElementById(containerId);
-    grid.innerHTML = '';
-    items.forEach((item, index) => {
-      const safeId = `${prefix}_${index}`;
-      const div = document.createElement('div');
-      div.className = 'material-card';
+  const dataISO = document.getElementById('dataEvento').value;
+  let dataFmt = dataISO;
+  if (dataISO && dataISO.includes('-')) { const [y,m,d] = dataISO.split('-'); dataFmt = `${d}/${m}/${y}`; }
 
-      let extraHTML = '';
-      if (item.includes('Other')) {
-        extraHTML += `<div class="extra-field hidden" id="${safeId}_other_wrap">
-          <input type="text" id="${safeId}_other" placeholder="Specify / Especifique..." class="qty-input">
-        </div>`;
-      }
-      if (item.includes('Coffee tables')) {
-        extraHTML += `<div class="coffee-options hidden" id="${safeId}_coffee">
-          <div class="coffee-item"><label><input type="checkbox" class="coffee-check" value="Coffee / Café☕"> Coffee / Café☕</label><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
-          <div class="coffee-item"><label><input type="checkbox" class="coffee-check" value="Tea / Chá🍵"> Tea / Chá🍵</label><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
-          <div class="coffee-item"><label><input type="checkbox" class="coffee-check" value="Juice / Suco🧃"> Juice / Suco🧃</label><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
-          <div class="coffee-item"><label><input type="checkbox" class="coffee-check" value="Milk / Leite🥛"> Milk / Leite🥛</label><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
-          <div class="coffee-item"><label><input type="checkbox" class="coffee-check" value="Water / Água🫗"> Water / Água🫗</label><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
-          <div class="coffee-item"><label><input type="checkbox" class="coffee-check food-option" value="Food / Comida🥐"> Food / Comida🥐</label><input type="text" placeholder="Specify food / Especifique o alimento..." class="qty-input hidden food-text"><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
-          <div class="coffee-item"><label><input type="checkbox" class="coffee-check other-option" value="Other / Outros">Other / Outros</label><input type="text" placeholder="Specify / Especifique..." class="qty-input hidden other-text"><input type="number" min="1" placeholder="Qty" class="qty-input hidden coffee-qty"></div>
-        </div>`;
-      }
+  const fp = document.querySelector('#formatoGroup .pill.active input');
+  let formatoFinal = fp ? fp.value : '';
+  if (formatoFinal === 'Other') formatoFinal = `Other: ${document.getElementById('formatoOutrasTexto').value.trim()}`;
 
-      div.innerHTML = `
-        <label class="material-label">
-          <div class="material-top">
-            <input type="checkbox" value="${item}" id="${safeId}">
-            <span>${item}</span>
-          </div>
-          <input type="number" min="1" placeholder="Qty" class="qty-input hidden" id="${safeId}_qty">
-        </label>
-        ${extraHTML}
-      `;
-      grid.appendChild(div);
+  const matsStr = collectGrid('mat', MATERIAIS);
+  const op = document.querySelector('#opYesNo .pill.active input');
+  let opStr = op ? op.value : '';
+  if (opStr && opStr.startsWith('Yes')) { const ts = collectGrid('op', OPERACIONAL); if (ts) opStr = ts; }
 
-      const checkbox = div.querySelector(`#${safeId}`);
-      const qtyInput = div.querySelector(`#${safeId}_qty`);
-      checkbox.addEventListener('change', () => {
-        qtyInput.classList.toggle('hidden', !checkbox.checked);
-        if (item.includes('Other')) document.getElementById(`${safeId}_other_wrap`).classList.toggle('hidden', !checkbox.checked);
-        if (item.includes('Coffee tables')) document.getElementById(`${safeId}_coffee`).classList.toggle('hidden', !checkbox.checked);
-      });
+  const obs = document.getElementById('observacoes').value.trim();
+  const horaInicio = document.getElementById('horaInicio').value;
+  const horaFim    = document.getElementById('horaFim').value;
 
-      div.querySelectorAll('.coffee-check').forEach(check => {
-        check.addEventListener('change', () => {
-          const parent = check.closest('.coffee-item');
-          parent.querySelector('.coffee-qty').classList.toggle('hidden', !check.checked);
-          if (check.classList.contains('food-option')) parent.querySelector('.food-text').classList.toggle('hidden', !check.checked);
-          if (check.classList.contains('other-option')) parent.querySelector('.other-text').classList.toggle('hidden', !check.checked);
-        });
-      });
+  const payload = {
+    action: 'submit', timestamp: new Date().toLocaleString('pt-BR'),
+    nome, email, departamento: departmentFinal + (ay ? ` — ${ay}` : ''),
+    materiais: matsStr, disposicaoMoveis: formatoFinal,
+    local: localVal, espaco, data: dataFmt, dataISO,
+    horaInicio, horaFim, operacional: opStr, observacoes: obs
+  };
+
+  // ── Verifica conflito local uma última vez antes de enviar ──
+  const finalConflict = lsCheckConflicts(localVal, espaco, dataISO, horaInicio, horaFim);
+  if (finalConflict.length > 0) {
+    showBanner('errorBanner4',
+      '🚫 Conflito detectado nos dados locais. Não é possível enviar. ' +
+      'Volte e escolha outro horário/espaço.');
+    return;
+  }
+
+  const btn = document.getElementById('btnSubmit');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Sending...';
+
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method:'POST', mode:'no-cors',
+      headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify(payload)
     });
-  }
 
-  buildGrid('matGrid', MATERIAIS, 'mat');
-  buildGrid('opGrid',  OPERACIONAL, 'op');
-
-  // ── COLLECT GRID ────────────────────────────────────────────────
-  function collectGrid(prefix, lista) {
-    const out = [];
-    lista.forEach((item, i) => {
-      const checkbox = document.getElementById(`${prefix}_${i}`);
-      if (!checkbox || !checkbox.checked) return;
-      const qty = document.getElementById(`${prefix}_${i}_qty`)?.value || 1;
-      let texto = `${item} (x${qty})`;
-      if (item.includes('Other')) {
-        const t = document.getElementById(`${prefix}_${i}_other`)?.value?.trim();
-        if (t) texto = `Other: ${t} (x${qty})`;
-      }
-      if (item.includes('Coffee tables')) {
-        const wrap = document.getElementById(`${prefix}_${i}_coffee`);
-        const coffeeItems = [];
-        wrap.querySelectorAll('.coffee-item').forEach(row => {
-          const check = row.querySelector('.coffee-check');
-          if (!check.checked) return;
-          const cqty = row.querySelector('.coffee-qty')?.value || 1;
-          let itemText = `${check.value} (x${cqty})`;
-          if (check.classList.contains('food-option')) { const ft = row.querySelector('.food-text')?.value?.trim(); if (ft) itemText += ` - ${ft}`; }
-          if (check.classList.contains('other-option')) { const ot = row.querySelector('.other-text')?.value?.trim(); if (ot) itemText += ` - ${ot}`; }
-          coffeeItems.push(itemText);
-        });
-        if (coffeeItems.length > 0) texto += ` => [ ${coffeeItems.join(', ')} ]`;
-      }
-      out.push(texto);
+    // ── Salva no localStorage APÓS envio bem-sucedido ──
+    lsSaveEvent({
+      unit:   localVal,
+      space:  espaco,
+      date:   dataFmt,        // DD/MM/YYYY
+      start:  horaInicio,
+      end:    horaFim,
+      nome:   nome,
+      status: 'Pendente',
+      ts:     new Date().toISOString()
     });
-    return out.join(' | ');
+
+    document.getElementById('successModal').classList.add('show');
+  } catch(err) {
+    document.getElementById('errorBanner4').textContent =
+      'Network error. Please check your connection and try again. / Erro de conexão, tente novamente.';
+    document.getElementById('errorBanner4').classList.add('show');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send request / Enviar';
   }
+}
 
-  // ── GET CURRENT UNIT + SPACE ─────────────────────────────────────
-  function getCurrentUnitSpace() {
-    const localPill = document.querySelector('#localGroup .pill.active input');
-    if (!localPill) return null;
-    const unit = localPill.value;
-
-    if (unit === 'CF') {
-      const v = document.getElementById('espacoCF').value;
-      if (!v) return null;
-      let space = v;
-      if (v === 'classroom') {
-        const num = document.getElementById('cfClassroomNumber').value.trim();
-        space = 'Classroom / Sala de aula' + (num ? ' – ' + num : '');
-      } else if (v === 'other') {
-        space = document.getElementById('cfOtherLocation').value.trim() || 'Other / Outro';
-      }
-      return { unit: 'CF', space };
-    }
-    if (unit === 'CJ') {
-      const v = document.getElementById('espacoCJ').value;
-      if (!v) return null;
-      let space = v;
-      if (v === 'classroom') {
-        const num = document.getElementById('cjClassroomNumber').value.trim();
-        space = 'Classroom / Sala de aula' + (num ? ' – ' + num : '');
-      } else if (v === 'other') {
-        space = document.getElementById('cjOtherLocation').value.trim() || 'Other / Outro';
-      }
-      return { unit: 'CJ', space };
-    }
-    if (unit === 'External / Externo') {
-      const addr = document.getElementById('enderecoExterno').value.trim();
-      return { unit: 'External / Externo', space: addr || '' };
-    }
-    return null;
-  }
-
-  // ── CONFLICT CHECK ───────────────────────────────────────────────
-  function scheduleConflictCheck() {
-    clearTimeout(conflictDebounceTimer);
-    // Reset status
-    const statusBox = document.getElementById('availabilityStatus');
-    statusBox.classList.remove('show','available','unavailable');
-
-    const loc   = getCurrentUnitSpace();
-    const date  = document.getElementById('dataEvento').value;
-    const start = document.getElementById('horaInicio').value;
-    const end   = document.getElementById('horaFim').value;
-
-    if (!loc || !date || !start || !end) return;
-
-    document.getElementById('conflictChecking').classList.add('show');
-    conflictDebounceTimer = setTimeout(() => checkConflictsJSONP(loc, date, start, end), 700);
-  }
-
-  // JSONP — única forma confiável de ler respostas do Apps Script GET
-  function checkConflictsJSONP(loc, date, start, end) {
-    hasConflict = false;
-    const statusBox = document.getElementById('availabilityStatus');
-    statusBox.classList.remove('show','available','unavailable');
-
-    const cbName = '__conflictCb' + (++jsonpCallbackCounter);
-
-    const timeout = setTimeout(() => {
-      cleanup();
-      document.getElementById('conflictChecking').classList.remove('show');
-    }, 8000);
-
-    function cleanup() {
-      delete window[cbName];
-      const oldScript = document.getElementById('jsonp-conflict');
-      if (oldScript) oldScript.remove();
-      clearTimeout(timeout);
-    }
-
-    window[cbName] = function(data) {
-      cleanup();
-      document.getElementById('conflictChecking').classList.remove('show');
-
-      const statusBox  = document.getElementById('availabilityStatus');
-      const statusIcon = document.getElementById('statusIcon');
-      const statusTitle = document.getElementById('statusTitle');
-      const statusSub  = document.getElementById('statusSub');
-      const conflictList = document.getElementById('conflictList');
-      conflictList.innerHTML = '';
-
-      if (data.conflicts && data.conflicts.length > 0) {
-        // ❌ CONFLITO — exibe em vermelho
-        hasConflict = true;
-        statusBox.classList.add('show','unavailable');
-        statusIcon.textContent = '✕';
-        statusTitle.textContent = 'Já existe um evento nesse horário, dia e local';
-        statusSub.textContent   = 'There is already an event at this time, date and location';
-        data.conflicts.forEach(c => {
-          const li = document.createElement('li');
-          li.textContent = c;
-          conflictList.appendChild(li);
-        });
-      } else {
-        // ✅ DISPONÍVEL — exibe em verde
-        hasConflict = false;
-        statusBox.classList.add('show','available');
-        statusIcon.textContent = '✓';
-        statusTitle.textContent = 'Horário disponível!';
-        statusSub.textContent   = 'This slot is available / Este horário está disponível';
-      }
-    };
-
-    const url = APPS_SCRIPT_URL
-      + '?action=checkConflicts'
-      + '&callback=' + cbName
-      + '&unit='  + encodeURIComponent(loc.unit)
-      + '&space=' + encodeURIComponent(loc.space)
-      + '&date='  + encodeURIComponent(date)
-      + '&start=' + encodeURIComponent(start)
-      + '&end='   + encodeURIComponent(end);
-
-    const script = document.createElement('script');
-    script.id  = 'jsonp-conflict';
-    script.src = url;
-    script.onerror = () => { cleanup(); document.getElementById('conflictChecking').classList.remove('show'); };
-    document.head.appendChild(script);
-  }
-
-  // ── DEPT ─────────────────────────────────────────────────────────
-  function onDeptChange() {
-    const dept = document.getElementById('departamento').value;
-    document.getElementById('yearBlock').classList.toggle('hidden', dept !== 'Academic');
-    if (dept !== 'Academic') document.getElementById('academicYear').value = '';
-    document.getElementById('otherDepBlock').classList.toggle('hidden', dept !== 'Other');
-    if (dept !== 'Other') document.getElementById('otherDepartment').value = '';
-  }
-
-  // ── VALIDATION ───────────────────────────────────────────────────
-  function validateField(id, fieldId) {
-    const el = document.getElementById(id);
-    const field = document.getElementById(fieldId);
-    const ok = el.value.trim() !== '';
-    el.classList.toggle('error-field', false);
-    field.classList.toggle('is-valid', ok);
-  }
-
-  function validateEmail() {
-    const el = document.getElementById('email');
-    const field = document.getElementById('field-email');
-    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
-    el.classList.toggle('error-field', !ok && el.value.length > 0);
-    field.classList.toggle('is-valid', ok);
-  }
-
-  // ── PILL HELPERS ─────────────────────────────────────────────────
-  function pickRadio(pill, groupId, blockId) {
-    document.querySelectorAll(`#${groupId} .pill`).forEach(p => p.classList.remove('active','error-pill'));
-    pill.classList.add('active');
-    if (groupId === 'formatoGroup') {
-      const val = pill.querySelector('input').value;
-      document.getElementById('formatoOutrasBlock').classList.toggle('hidden', val !== 'Other');
-      document.getElementById('formato-error').style.display = 'none';
-    }
-  }
-
-  function pickLocal(pill, local) {
-    document.querySelectorAll('#localGroup .pill').forEach(p => p.classList.remove('active','error-pill'));
-    pill.classList.add('active');
-    ['cfBlock','cjBlock','externoBlock'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    if (local === 'cf') document.getElementById('cfBlock').classList.remove('hidden');
-    else if (local === 'cj') document.getElementById('cjBlock').classList.remove('hidden');
-    else document.getElementById('externoBlock').classList.remove('hidden');
-    document.getElementById('local-error').style.display = 'none';
-    document.getElementById('espacoCF').value = '';
-    document.getElementById('espacoCJ').value = '';
-    ['cfClassroomBlock','cfOtherBlock','cjClassroomBlock','cjOtherBlock'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    // Reset availability status
-    const statusBox = document.getElementById('availabilityStatus');
-    statusBox.classList.remove('show','available','unavailable');
-    scheduleConflictCheck();
-  }
-
-  function pickOp(pill, showTeam) {
-    document.querySelectorAll('#opYesNo .pill').forEach(p => p.classList.remove('active','error-pill'));
-    pill.classList.add('active');
-    document.getElementById('opBlock').classList.toggle('hidden', !showTeam);
-    document.getElementById('op-error').style.display = 'none';
-  }
-
-  function toggleCFFields() {
-    const value = document.getElementById('espacoCF').value;
-    document.getElementById('cfClassroomBlock').classList.add('hidden');
-    document.getElementById('cfOtherBlock').classList.add('hidden');
-    if (value === 'classroom') document.getElementById('cfClassroomBlock').classList.remove('hidden');
-    if (value === 'other') document.getElementById('cfOtherBlock').classList.remove('hidden');
-  }
-
-  function toggleCJFields() {
-    const value = document.getElementById('espacoCJ').value;
-    document.getElementById('cjClassroomBlock').classList.add('hidden');
-    document.getElementById('cjOtherBlock').classList.add('hidden');
-    if (value === 'classroom') document.getElementById('cjClassroomBlock').classList.remove('hidden');
-    if (value === 'other') document.getElementById('cjOtherBlock').classList.remove('hidden');
-  }
-
-  // ── STEP NAVIGATION ──────────────────────────────────────────────
-  function showBanner(bannerId, msg) {
-    const b = document.getElementById(bannerId);
-    b.textContent = msg;
-    b.classList.add('show');
-    b.scrollIntoView({ behavior:'smooth', block:'center' });
-  }
-  function hideBanner(bannerId) { document.getElementById(bannerId).classList.remove('show'); }
-
-  function validateStep(step) {
-    let errors = [];
-
-    if (step === 1) {
-      hideBanner('errorBanner1');
-      const nome = document.getElementById('nome').value.trim();
-      if (!nome) { document.getElementById('nome').classList.add('error-field'); errors.push('Full Name'); }
-      const email = document.getElementById('email').value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('email').classList.add('error-field'); errors.push('E-mail'); }
-      const dept = document.getElementById('departamento').value;
-      if (!dept) { document.getElementById('departamento').classList.add('error-field'); errors.push('Department'); }
-      if (dept === 'Other') {
-        const od = document.getElementById('otherDepartment').value.trim();
-        if (!od) { document.getElementById('otherDepartment').classList.add('error-field'); errors.push('Other Department'); }
-      }
-      if (dept === 'Academic') {
-        const ay = document.getElementById('academicYear').value.trim();
-        if (!ay) { document.getElementById('academicYear').classList.add('error-field'); errors.push('Academic Year'); }
-      }
-      if (errors.length) { showBanner('errorBanner1', `⚠ Please fill in: ${errors.join(', ')}.`); return false; }
-    }
-
-    if (step === 2) {
-      hideBanner('errorBanner2');
-
-      // Bloqueia se houver conflito de horário
-      if (hasConflict) {
-        showBanner('errorBanner2', '⚠ Já existe um evento nesse horário, dia e local. Por favor, escolha outro horário ou espaço. / There is a scheduling conflict. Please choose a different date, time, or space.');
-        return false;
-      }
-
-      const localPill = document.querySelector('#localGroup .pill.active input');
-      if (!localPill) { document.getElementById('local-error').style.display = 'block'; errors.push('Unit'); }
-      else {
-        const localVal = localPill.value;
-        if (localVal === 'CF') {
-          if (!document.getElementById('espacoCF').value) { document.getElementById('espacoCF').classList.add('error-field'); errors.push('CF Space'); }
-          if (document.getElementById('espacoCF').value === 'classroom' && !document.getElementById('cfClassroomNumber').value.trim()) {
-            document.getElementById('cfClassroomNumber').classList.add('error-field'); errors.push('Classroom number');
-          }
-        }
-        if (localVal === 'CJ') {
-          if (!document.getElementById('espacoCJ').value) { document.getElementById('espacoCJ').classList.add('error-field'); errors.push('CJ Space'); }
-          if (document.getElementById('espacoCJ').value === 'classroom' && !document.getElementById('cjClassroomNumber').value.trim()) {
-            document.getElementById('cjClassroomNumber').classList.add('error-field'); errors.push('Classroom number');
-          }
-        }
-        if (localVal === 'External / Externo' && !document.getElementById('enderecoExterno').value.trim()) {
-          document.getElementById('enderecoExterno').classList.add('error-field'); errors.push('Address');
-        }
-      }
-
-      if (!document.getElementById('dataEvento').value) { document.getElementById('dataEvento').classList.add('error-field'); errors.push('Date'); }
-      if (!document.getElementById('horaInicio').value) { document.getElementById('horaInicio').classList.add('error-field'); errors.push('Start time'); }
-      if (!document.getElementById('horaFim').value) { document.getElementById('horaFim').classList.add('error-field'); errors.push('End time'); }
-
-      const inicio = document.getElementById('horaInicio').value;
-      const fim = document.getElementById('horaFim').value;
-      if (inicio && fim && fim <= inicio) { document.getElementById('horaFim').classList.add('error-field'); errors.push('End time must be after start time'); }
-
-      const matsStr = collectGrid('mat', MATERIAIS);
-      if (!matsStr) { document.getElementById('mat-error').style.display = 'block'; errors.push('Materials'); }
-      else { document.getElementById('mat-error').style.display = 'none'; }
-
-      if (errors.length) { showBanner('errorBanner2', `⚠ Please fill in: ${errors.join(', ')}.`); return false; }
-    }
-
-    if (step === 3) {
-      hideBanner('errorBanner3');
-      const formatoPill = document.querySelector('#formatoGroup .pill.active input');
-      if (!formatoPill) { document.getElementById('formato-error').style.display = 'block'; errors.push('Layout'); }
-      else if (formatoPill.value === 'Other' && !document.getElementById('formatoOutrasTexto').value.trim()) {
-        document.getElementById('formatoOutrasTexto').classList.add('error-field'); errors.push('Layout description');
-      }
-      const opPill = document.querySelector('#opYesNo .pill.active input');
-      if (!opPill) { document.getElementById('op-error').style.display = 'block'; errors.push('Operational (yes/no)'); }
-      else if (opPill.value.startsWith('Yes')) {
-        const teamStr = collectGrid('op', OPERACIONAL);
-        if (!teamStr) { document.getElementById('opteam-error').style.display = 'block'; errors.push('Operational staff'); }
-        else document.getElementById('opteam-error').style.display = 'none';
-      }
-      if (errors.length) { showBanner('errorBanner3', `⚠ Please fill in: ${errors.join(', ')}.`); return false; }
-    }
-
-    return true;
-  }
-
-  function goNext(step) {
-    if (!validateStep(step)) return;
-    document.querySelectorAll('.error-field').forEach(el => el.classList.remove('error-field'));
-    if (step === 3) buildReview();
-    setStep(step + 1);
-  }
-
-  function goBack(step) { setStep(step - 1); }
-
-  function setStep(n) {
-    currentStep = n;
-    document.querySelectorAll('.step-panel').forEach((p, i) => p.classList.toggle('active', i + 1 === n));
-    for (let i = 1; i <= TOTAL_STEPS; i++) {
-      const ind = document.getElementById(`step-ind-${i}`);
-      ind.classList.remove('active','done');
-      if (i === n) ind.classList.add('active');
-      else if (i < n) ind.classList.add('done');
-    }
-    document.getElementById('progressBar').style.width = ((n / TOTAL_STEPS) * 100) + '%';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  // ── BUILD REVIEW ─────────────────────────────────────────────────
-  function buildReview() {
-    const nome = document.getElementById('nome').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const dept = document.getElementById('departamento').value;
-    let deptFinal = dept === 'Other' ? (document.getElementById('otherDepartment').value.trim() || dept) : dept;
-    const ay = document.getElementById('academicYear').value.trim();
-    if (ay) deptFinal += ` — ${ay}`;
-
-    const localPill = document.querySelector('#localGroup .pill.active input');
-    const localVal = localPill ? localPill.value : '';
-    let espaco = '';
-    if (localVal === 'CF') {
-      const v = document.getElementById('espacoCF').value;
-      if (v === 'classroom') espaco = `Classroom${document.getElementById('cfClassroomNumber').value ? ' – ' + document.getElementById('cfClassroomNumber').value : ''}`;
-      else if (v === 'other') espaco = document.getElementById('cfOtherLocation').value || 'Other';
-      else espaco = v;
-    } else if (localVal === 'CJ') {
-      const v = document.getElementById('espacoCJ').value;
-      if (v === 'classroom') espaco = `Classroom${document.getElementById('cjClassroomNumber').value ? ' – ' + document.getElementById('cjClassroomNumber').value : ''}`;
-      else if (v === 'other') espaco = document.getElementById('cjOtherLocation').value || 'Other';
-      else espaco = v;
-    } else espaco = document.getElementById('enderecoExterno').value.trim();
-
-    const data = document.getElementById('dataEvento').value;
-    let dataFmt = data;
-    if (data && data.includes('-')) { const [y,m,d] = data.split('-'); dataFmt = `${d}/${m}/${y}`; }
-
-    const formatoPill = document.querySelector('#formatoGroup .pill.active input');
-    let layout = formatoPill ? formatoPill.value : '';
-    if (layout === 'Other') layout = `Other: ${document.getElementById('formatoOutrasTexto').value.trim()}`;
-
-    const matsStr = collectGrid('mat', MATERIAIS);
-    const opPill = document.querySelector('#opYesNo .pill.active input');
-    let opStr = opPill ? opPill.value : '';
-    if (opStr && opStr.startsWith('Yes')) { const ts = collectGrid('op', OPERACIONAL); if (ts) opStr = ts; }
-
-    const rows = [
-      ['👤 Applicant',   [['Name', nome],['E-mail', email],['Department', deptFinal]]],
-      ['📍 Event',       [['Unit', localVal],['Space', espaco],['Date', dataFmt],['Start', document.getElementById('horaInicio').value],['End', document.getElementById('horaFim').value],['Layout', layout]]],
-      ['📦 Materials',   [['Items', matsStr]]],
-      ['🧹 Operational', [['Team', opStr]]],
-    ];
-
-    let html = '';
-    rows.forEach(([label, pairs]) => {
-      html += `<div style="margin-bottom:18px;"><div class="review-label">${label}</div>`;
-      pairs.forEach(([key, val]) => {
-        if (!val) return;
-        html += `<div class="review-row"><span class="review-key">${key}</span><span class="review-val">${val}</span></div>`;
-      });
-      html += `</div>`;
-    });
-    document.getElementById('reviewContent').innerHTML = html;
-  }
-
-  // ── SUBMIT ───────────────────────────────────────────────────────
-  async function enviarFormulario() {
-    hideBanner('errorBanner4');
-
-    const nome = document.getElementById('nome').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const dept = document.getElementById('departamento').value;
-    let departmentFinal = dept === 'Other' ? (document.getElementById('otherDepartment').value.trim() || dept) : dept;
-    const ay = document.getElementById('academicYear').value.trim();
-
-    const localPill = document.querySelector('#localGroup .pill.active input');
-    const localVal = localPill ? localPill.value : '';
-    let espaco = '';
-    if (localVal === 'CF') {
-      const v = document.getElementById('espacoCF').value;
-      if (v === 'classroom') espaco = `Classroom / Sala de aula${document.getElementById('cfClassroomNumber').value ? ' – ' + document.getElementById('cfClassroomNumber').value : ''}`;
-      else if (v === 'other') espaco = document.getElementById('cfOtherLocation').value || 'Other';
-      else espaco = v;
-    } else if (localVal === 'CJ') {
-      const v = document.getElementById('espacoCJ').value;
-      if (v === 'classroom') espaco = `Classroom / Sala de aula${document.getElementById('cjClassroomNumber').value ? ' – ' + document.getElementById('cjClassroomNumber').value : ''}`;
-      else if (v === 'other') espaco = document.getElementById('cjOtherLocation').value || 'Other';
-      else espaco = v;
-    } else espaco = document.getElementById('enderecoExterno').value.trim();
-
-    const data = document.getElementById('dataEvento').value;
-    let dataFmt = data;
-    if (data && data.includes('-')) { const [y,m,d] = data.split('-'); dataFmt = `${d}/${m}/${y}`; }
-
-    const formatoPill = document.querySelector('#formatoGroup .pill.active input');
-    let formatoFinal = formatoPill ? formatoPill.value : '';
-    if (formatoFinal === 'Other') formatoFinal = `Other: ${document.getElementById('formatoOutrasTexto').value.trim()}`;
-
-    const matsStr = collectGrid('mat', MATERIAIS);
-    const opPill = document.querySelector('#opYesNo .pill.active input');
-    let opStr = opPill ? opPill.value : '';
-    if (opStr && opStr.startsWith('Yes')) { const ts = collectGrid('op', OPERACIONAL); if (ts) opStr = ts; }
-
-    const obs = document.getElementById('observacoes').value.trim();
-
-    const payload = {
-      action: 'submit',
-      timestamp: new Date().toLocaleString('pt-BR'),
-      nome, email,
-      departamento: departmentFinal + (ay ? ` — ${ay}` : ''),
-      materiais: matsStr,
-      disposicaoMoveis: formatoFinal,
-      local: localVal,
-      espaco,
-      data: dataFmt,
-      dataISO: data,
-      horaInicio: document.getElementById('horaInicio').value,
-      horaFim: document.getElementById('horaFim').value,
-      operacional: opStr,
-      observacoes: obs
-    };
-
-    const btn = document.getElementById('btnSubmit');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span> Sending...';
-
-    try {
-      await fetch(APPS_SCRIPT_URL, {
-        method: 'POST', mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      document.getElementById('successModal').classList.add('show');
-    } catch (err) {
-      const b = document.getElementById('errorBanner4');
-      b.textContent = 'Network error. Please check your connection and try again. / Erro de conexão, tente novamente.';
-      b.classList.add('show');
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = '<svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send request / Enviar';
-    }
-  }
-
-  // ── RESET ────────────────────────────────────────────────────────
-  function fecharModal() {
-    document.getElementById('successModal').classList.remove('show');
-    ['nome','email','observacoes'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-    ['departamento','academicYear','espacoCF','espacoCJ','enderecoExterno','dataEvento','horaInicio','horaFim',
-     'cfClassroomNumber','cfOtherLocation','cjClassroomNumber','cjOtherLocation','formatoOutrasTexto']
-      .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-    document.querySelectorAll('.pill.active').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.material-card input[type="checkbox"]').forEach(cb => cb.checked = false);
-    document.querySelectorAll('.qty-input').forEach(input => { input.value = ''; input.classList.add('hidden'); });
-    document.querySelectorAll('.coffee-options').forEach(el => el.classList.add('hidden'));
-    document.querySelectorAll('.extra-field').forEach(el => el.classList.add('hidden'));
-    ['yearBlock','formatoOutrasBlock','cfBlock','cfClassroomBlock','cfOtherBlock',
-     'cjBlock','cjClassroomBlock','cjOtherBlock','externoBlock','opBlock','otherDepBlock']
-      .forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
-    document.querySelectorAll('.field.is-valid').forEach(f => f.classList.remove('is-valid'));
-    document.querySelectorAll('.error-field').forEach(el => el.classList.remove('error-field'));
-    const statusBox = document.getElementById('availabilityStatus');
-    statusBox.classList.remove('show','available','unavailable');
-    hasConflict = false;
-    setStep(1);
-  }
+// ══════════════════════════════════════════════════════════════
+//  RESET
+// ══════════════════════════════════════════════════════════════
+function fecharModal() {
+  document.getElementById('successModal').classList.remove('show');
+  ['nome','email','observacoes'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
+  ['departamento','academicYear','espacoCF','espacoCJ','enderecoExterno','dataEvento','horaInicio','horaFim',
+   'cfClassroomNumber','cfOtherLocation','cjClassroomNumber','cjOtherLocation','formatoOutrasTexto']
+    .forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  document.querySelectorAll('.pill.active').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.material-card input[type="checkbox"]').forEach(cb => cb.checked=false);
+  document.querySelectorAll('.qty-input').forEach(el => { el.value=''; el.classList.add('hidden'); });
+  document.querySelectorAll('.coffee-options').forEach(el => el.classList.add('hidden'));
+  ['yearBlock','formatoOutrasBlock','cfBlock','cfClassroomBlock','cfOtherBlock',
+   'cjBlock','cjClassroomBlock','cjOtherBlock','externoBlock','opBlock','otherDepBlock']
+    .forEach(id => { const el=document.getElementById(id); if(el) el.classList.add('hidden'); });
+  document.querySelectorAll('.field.is-valid').forEach(f => f.classList.remove('is-valid'));
+  document.querySelectorAll('.error-field').forEach(el => el.classList.remove('error-field'));
+  resetAvailabilityUI();
+  setStep(1);
+}
 </script>
 </body>
 </html>
