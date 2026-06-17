@@ -391,7 +391,7 @@
       <div class="field">
         <label>Layout <span class="req">*</span></label>
         <div class="pill-group" id="formatoGroup">
-          <label class="pill" onclick="pickRadio(this,'formatoGroup')"><input type="radio" name="formato" value="U-shape / Em U"> U-shape / Em U</label>
+          <label class="pill" onclick="pickRadio(this,'formatoGroup')"><input type="radio" name="formato" value="Does not apply / Não se aplica"> Does not apply / Não se aplica</label><label class="pill" onclick="pickRadio(this,'formatoGroup')"><input type="radio" name="formato" value="U-shape / Em U"> U-shape / Em U</label>
           <label class="pill" onclick="pickRadio(this,'formatoGroup')"><input type="radio" name="formato" value="Theater style / Auditório"> Theater style / Auditório</label>
           <label class="pill" onclick="pickRadio(this,'formatoGroup')"><input type="radio" name="formato" value="Classroom / Sala de aula"> Classroom / Sala de aula</label>
           <label class="pill" onclick="pickRadio(this,'formatoGroup')"><input type="radio" name="formato" value="Circle seating / Circulo"> Circle seating / Circulo</label>
@@ -475,11 +475,11 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwewWpIUh4Tc3fL
 const LS_KEY = 'eventRequests_v1'; // chave no localStorage
 
 const MATERIAIS = [
-  "Blue tables / Mesas azul","Exam tables / Mesas para exame","Coffee tables / Mesas de café",
+  "Does not apply / Não se aplica", "Blue tables / Mesas azul","Exam tables / Mesas para exame","Coffee tables / Mesas de café",
   "Disposable / Descartáveis","Cup / Xícara","Dishes / Pratos","Cutlery / Talheres",
   "Desk / Carteira","Black Chair / Cadeira Preta","Sound / Som","Projector / Projetor",
   "Dump / Lixeira","Tablecloth / Toalha de mesa","Microphone / Microfone","Carpet / Tapete",
-  "Notebook","Other / Outros"
+  "Notebook","Other / Outros",
 ];
 const OPERACIONAL = [
   "Cleaning / Limpeza","Security / Segurança","Maintenance / Manutenção",
@@ -778,11 +778,35 @@ function buildGrid(containerId, items, prefix) {
         </div>
         <input type="number" min="1" placeholder="Qty" class="qty-input hidden" id="${safeId}_qty">
       </label>${extraHTML}`;
+    
     grid.appendChild(div);
 
     const cb  = div.querySelector(`#${safeId}`);
     const qty = div.querySelector(`#${safeId}_qty`);
     cb.addEventListener('change', () => {
+      if (item === 'Does not apply / Não se aplica') {
+        if (cb.checked) {
+
+          //Desmarcar os outros materiais
+          document.querySelectorAll('#matGrid input[type=checkbox]').forEach(other => {
+            if (other !== cb) {
+              other.checked = false;
+            }
+          });
+            //esconder todas as quantidades
+            document.querySelectorAll('#matGrid .qty-input').forEach(q => {
+              q.classList.add('hidden');
+            });
+          }
+           return;
+          }
+          //Se marcar outro material, desmarcar "Does not apply" 
+          const naoSeAplica = [...document.querySelectorAll('#matGrid input[type=checkbox]')]
+          .find(x => x.value === 'Does not apply / Não se aplica');
+          if (naoSeAplica) {
+            naoSeAplica.checked = false;
+      }
+
       qty.classList.toggle('hidden', !cb.checked);
       if (item.includes('Other'))        document.getElementById(`${safeId}_other_wrap`).classList.toggle('hidden', !cb.checked);
       if (item.includes('Coffee tables')) document.getElementById(`${safeId}_coffee`).classList.toggle('hidden', !cb.checked);
