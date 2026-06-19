@@ -1729,7 +1729,7 @@
         const cb = div.querySelector(`#${safeId}`);
         const qty = div.querySelector(`#${safeId}_qty`);
         cb.addEventListener('change', () => {
-          if (item === 'Does not apply / Não se aplica') {
+          if (item === 'Do not apply / Não se aplica') {
             if (cb.checked) {
 
               //Desmarcar os outros materiais
@@ -1745,9 +1745,9 @@
             }
             return;
           }
-          //Se marcar outro material, desmarcar "Does not apply" 
+          //Se marcar outro material, desmarcar "Do not apply" 
           const naoSeAplica = [...document.querySelectorAll('#matGrid input[type=checkbox]')]
-            .find(x => x.value === 'Does not apply / Não se aplica');
+            .find(x => x.value === 'Do not apply / Não se aplica');
           if (naoSeAplica) {
             naoSeAplica.checked = false;
           }
